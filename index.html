@@ -3,104 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GameBook ma thuật</title>
-<meta name="claude:search" content="Tuyển tập trò chơi đoán ý kiểu ảo thuật cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Ba con số, Thám tử quy luật, Kéo chéo và Cánh hoa quanh nhụy. Mỗi trò có luật chơi, bí mật ẩn cho người dẫn và một bản chơi thử để tự đoán ra mẹo. Giao diện sân khấu rèm nhung đỏ với đồ vật minh họa. Còn gọi là trò chơi tiệc, parlour games, mind-reading tricks.">
+<title>Sổ tay quản trò</title>
+<meta name="claude:search" content="Sổ luật dành cho quản trò gồm 17 trò chơi đoán luật và ảo thuật thông đồng cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Giấc mơ, Bác sĩ tâm lý. Mỗi trò có đồ chuẩn bị, cách chơi, luật bí mật, kịch bản mẫu, mẹo và biến thể, kèm bảng tra nhanh. Trang giấy trắng trên nền rèm nhung đỏ. Còn gọi là rulebook, trò chơi tiệc, parlour games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#3b0a12;--deep:#22050a;--ink:#fff6f0;--mute:#ecc9c4;--acc:#ffd23f;--paper:#fbfaf8;--pink:#1b1414;--ok:#7ee08a;--bad:#ff8a7a}
+:root{color-scheme:dark;--bg:#3b0a12;--deep:#22050a;--ink:#fff6f0;--mute:#ecc9c4;--acc:#ffd23f;--paper:#fbfaf8;--pink:#1b1414;--red:#a3122c}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1.08;margin:0 0 .4em}
 h1{font-size:clamp(34px,5.4vw,52px)}
-h2{font-size:clamp(26px,3.4vw,36px)}
-h3{font-size:22px}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;margin-top:.6em}
 p{margin:0 0 1em;max-width:68ch}
 a{color:var(--acc)}
-button,input{font:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 header{background:var(--deep);padding-block:12px}
 header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .logo{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:24px;color:var(--ink);text-decoration:none}
 .logo b{color:var(--acc)}
-nav a{color:var(--mute);text-decoration:none;padding:10px 4px;display:inline-block}
+nav a{color:var(--mute);text-decoration:none;padding:10px 6px;display:inline-block}
 nav a:hover{color:var(--ink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero p{font-size:17px;color:var(--mute)}
 .stage{width:100%;height:auto;display:block;border-radius:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#2a0a0f;font-weight:700;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--acc)}
-.btn:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.games{background:var(--deep)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:18px}
-.card{background:var(--bg);border-radius:16px;padding:20px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
-.card:hover{transform:translateY(-3px)}
-.card h3{margin:0}
-.card p{color:var(--mute);margin:0;font-size:15px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:#ffffff14;color:var(--mute)}
-.tag.play{background:var(--acc);color:#2a0a0f;font-weight:600}
-.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
-.lead{font-size:18px;color:var(--mute)}
+.rules{list-style:none;padding:0;margin:0 0 1.2em;display:grid;gap:8px}
+.rules li{padding-left:28px;position:relative;color:var(--mute)}
+.rules li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.toc{background:var(--deep)}
+.toc h3{color:var(--acc);font-size:22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 40px}
+.toc ul{list-style:none;padding:0;margin:0 0 1em}
+.toc li a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff1a;color:var(--ink);text-decoration:none}
+.toc li a:hover{color:var(--acc)}
+.toc li span{color:var(--mute);font-size:14px;text-align:right}
+.page{background:var(--paper);color:var(--pink);border-radius:18px;padding:clamp(20px,4vw,48px);max-width:1240px;margin:0 auto}
+.page h2,.page h3{color:var(--pink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.meta span{font-size:14px;padding:3px 12px;border-radius:999px;background:#f1e7e5;color:#5a2a30}
+.lead{font-size:18px;color:#4d3d3b}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
 ol,ul{padding-left:1.3em;margin:0 0 1em}
-li{margin-bottom:.4em;max-width:66ch}
-details{background:var(--deep);border-radius:14px;padding:4px 18px;margin:18px 0}
-summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:flex;align-items:center}
-details[open]{padding-bottom:14px}
-.panel{background:var(--paper);color:var(--pink);border-radius:18px;padding:clamp(16px,2.5vw,24px)}
-.panel h3{color:var(--pink)}
-.panel .muted{color:#6b5a58;font-size:15px}
-.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
-.item{position:relative;background:#fff;border:2px solid #e6dfdc;border-radius:12px;padding:6px 4px 4px;text-align:center;font-size:13px;line-height:1.2;transition:border-color .15s,box-shadow .15s}
-.item svg{width:100%;max-width:72px;height:auto;display:block;margin:0 auto}
-.item.on{border-color:#c21d3a;box-shadow:0 0 0 4px #c21d3a33}
-.item.yes{border-color:#1f9d3a;box-shadow:0 0 0 4px #1f9d3a33}
-.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:#c21d3a;border:3px solid #fff;box-shadow:0 1px 4px #0006;transform:translate(-50%,-50%)}
-.say{min-height:3.2em;font-size:17px;margin:6px 0 10px}
-.say b{color:#a3122c}
-.fb{font-weight:600;min-height:1.6em}
-.fb.ok{color:#17803a}.fb.no{color:#b3261e}
-.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:15px}
-.stats b{font-size:22px;font-family:"Playfair Display",Georgia,serif}
-.panel .btn{border-color:#a3122c;background:#a3122c;color:#fff}
-.panel .btn.ghost{background:transparent;color:#a3122c}
-.panel input{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid #d9cfcb;background:#fff;color:var(--pink)}
-.panel label{font-weight:600;font-size:15px;display:block;margin:8px 0 4px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.log{list-style:none;padding:0;margin:12px 0 0;max-height:220px;overflow:auto}
-.log li{padding:6px 0;border-top:1px solid #eee5e2;font-size:15px}
-.dice{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.dice svg{width:clamp(46px,14%,64px);height:auto}
-.scene{width:100%;max-width:340px;display:block;margin:6px auto}
-.back{display:inline-block;margin-bottom:14px;color:var(--mute);text-decoration:none;padding:8px 0}
+li{margin-bottom:.45em;max-width:66ch}
+.secret{background:var(--red);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.secret h3{color:#fff;margin-top:0}
+.secret b{background:var(--acc);color:#2a0a0f;padding:0 4px;border-radius:4px}
+.secret ul{margin:0}
+.script{border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:0 0 1em}
+.script p{margin:0 0 .35em}
+.script b{color:var(--red)}
+.page .muted{color:#6b5a58;font-size:15px}
+.top{display:inline-block;margin-top:8px;color:var(--red);font-weight:600;text-decoration:none;padding:8px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #eadfdc}
+th{font-size:14px;color:#6b5a58;font-weight:600}
+td:first-child{font-weight:700;white-space:nowrap}
+td:first-child a{color:var(--red);text-decoration:none}
+.gap{height:clamp(18px,3vw,32px)}
 footer{background:var(--deep);color:var(--mute);font-size:14px}
 footer p{margin:0}
-.cardrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cardrow svg{width:28px;height:28px}.cardrow span{font-weight:600;margin-left:6px}.cardrow.big{justify-content:center;margin:14px 0;gap:10px}.cardrow.big svg{width:clamp(48px,16%,72px);height:auto}.ex{display:grid;gap:6px;font-size:15px}
-@media(max-width:820px){.hero .wrap,.game .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:820px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #eadfdc}.stack td{border:0;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff}.page{border-radius:0;padding:0}header,.hero,footer,.top{display:none}.band{padding:0}.chapter{break-before:page}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <a class="logo" href="#home">Game<b>Book</b></a>
-  <nav><a href="#home">Trang chủ</a> · <a href="#home-list">Tất cả trò chơi</a></nav>
+  <a class="logo" href="#top">Game<b>Book</b></a>
+  <nav><a href="#muc-luc">Mục lục</a> · <a href="#tra-nhanh">Tra nhanh</a></nav>
 </div></header>
-<main id="app"></main>
-<footer class="band"><div class="wrap"><p>GameBook: những trò "đọc ý nghĩ" cho buổi tụ tập. Đừng để khán giả mở phần bí mật nhé.</p></div></footer>
+<main id="top">
+<section class="band hero"><div class="wrap">
+  <div>
+    <h1>Sổ tay quản trò</h1>
+    <p>Những trò đoán luật và ảo thuật thông đồng cho buổi tụ tập. Sổ này chỉ dành cho người quản trò: luật bí mật được ghi thẳng ra, kèm kịch bản mẫu để bạn dẫn trò trơn tru.</p>
+    <ul class="rules">
+      <li>Không bao giờ nói luật ra. Người chơi phải tự tìm ra.</li>
+      <li>Ai đoán ra thì tiếp tục chơi theo luật mà không tiết lộ, để làm nhiễu người khác.</li>
+      <li>Kiểm tra người tưởng mình đã đoán ra bằng cách cho họ làm một lượt.</li>
+      <li>Cả nhóm bí quá thì đưa gợi ý nhỏ, đừng giải thích cả luật.</li>
+    </ul>
+  </div>
+  <div id="stage"></div>
+</div></section>
+<section class="band toc" id="muc-luc"><div class="wrap">
+  <h2>Mục lục</h2>
+  <div class="cols" id="toc"></div>
+</div></section>
+<section class="band" id="tra-nhanh"><div class="page">
+  <h2>Tra nhanh bí mật</h2>
+  <p class="muted">Liếc nhanh giữa ván khi bạn quên luật.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Trò</th><th>Bí mật</th></tr></thead><tbody id="quick"></tbody></table></div>
+</div></section>
+<div id="chapters"></div>
+</main>
+<footer class="band"><div class="wrap"><p>GameBook, sổ tay quản trò. Giữ cuốn sổ này cho riêng bạn nhé.</p></div></footer>
 
 <script>
 {
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rnd = n => Math.floor(Math.random() * n);
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-
-/* ---------- Đồ vật vẽ bằng SVG ---------- */
 const ICON = {
   cup: c => `<path d="M14 18h28l-3 30a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z" fill="${c}"/><path d="M41 24h5a6 6 0 0 1 0 12h-6" fill="none" stroke="${c}" stroke-width="4"/><path d="M18 22h6l-2 26h-3z" fill="#fff3"/>`,
   book: c => `<rect x="14" y="10" width="32" height="44" rx="3" fill="${c}"/><rect x="18" y="10" width="4" height="44" fill="#0003"/><rect x="27" y="18" width="13" height="4" rx="1" fill="#fff6"/>`,
@@ -109,352 +116,6 @@ const ICON = {
   phone: c => `<rect x="18" y="8" width="24" height="46" rx="5" fill="${c}"/><rect x="21" y="13" width="18" height="32" rx="2" fill="#fff3"/><circle cx="30" cy="49" r="2" fill="#fff6"/>`,
   apple: c => `<path d="M30 20c-8-6-20-2-18 12 1 12 9 22 18 18 9 4 17-6 18-18 2-14-10-18-18-12z" fill="${c}"/><path d="M30 20q2-9 8-11" stroke="#6b4423" stroke-width="3" fill="none"/><ellipse cx="22" cy="28" rx="3" ry="5" fill="#fff4"/>`,
 };
-const drawIcon = (k, c) => `<svg viewBox="0 0 60 60" aria-hidden="true">${ICON[k](c)}</svg>`;
-const ITEMS = [
-  { n: 'Cốc đỏ', k: 'cup', c: '#d62828' },
-  { n: 'Sách xanh', k: 'book', c: '#1d4ed8' },
-  { n: 'Mũ đen', k: 'hat', c: '#141414', black: 1 },
-  { n: 'Táo xanh', k: 'apple', c: '#3a9d23' },
-  { n: 'Bóng vàng', k: 'ball', c: '#f2b705' },
-  { n: 'Điện thoại đen', k: 'phone', c: '#141414', black: 1 },
-  { n: 'Sách cam', k: 'book', c: '#f07b14' },
-  { n: 'Cốc hồng', k: 'cup', c: '#e0559a' },
-  { n: 'Bóng đen', k: 'ball', c: '#141414', black: 1 },
-];
-
-/* ---------- Bộ máy "đoán câu trả lời của B" ---------- */
-function predictGame(el, makeRound, opts) {
-  let steps = [], cur = 0, ok = 0, tot = 0, streak = 0, best = 0, busy = false, round = 0;
-  el.innerHTML = `
-    <h3>Thử sức: đoán xem B sẽ nói gì</h3>
-    <p class="muted">${opts.intro}</p>
-    <div class="items" id="pg-items"></div>
-    <div class="say" id="pg-say"></div>
-    <div class="row" id="pg-btns">
-      <button class="btn" id="pg-yes">B sẽ nói: Phải</button>
-      <button class="btn ghost" id="pg-no">B sẽ nói: Không phải</button>
-    </div>
-    <p class="fb" id="pg-fb"></p>
-    <div class="stats"><span>Đoán đúng <b id="pg-ok">0</b>/<b id="pg-tot">0</b></span><span>Chuỗi đúng <b id="pg-st">0</b></span><span>Kỷ lục <b id="pg-best">0</b></span></div>`;
-  const itemsEl = el.querySelector('#pg-items');
-  itemsEl.innerHTML = ITEMS.map((it, i) => `<div class="item" id="pg-i${i}">${drawIcon(it.k, it.c)}${esc(it.n)}</div>`).join('');
-  const yes = el.querySelector('#pg-yes'), no = el.querySelector('#pg-no');
-  const say = el.querySelector('#pg-say'), fb = el.querySelector('#pg-fb');
-  function newRound() {
-    steps = makeRound(); cur = 0; round++;
-    fb.textContent = ''; fb.className = 'fb';
-    show();
-  }
-  function show() {
-    itemsEl.querySelectorAll('.item').forEach(n => { n.classList.remove('on', 'yes'); n.querySelector('.dot')?.remove(); });
-    const s = steps[cur], node = itemsEl.querySelector('#pg-i' + s.i);
-    node.classList.add('on');
-    const pos = s.mark ?? 4, x = 22 + (pos % 3) * 28, y = 18 + Math.floor(pos / 3) * 24;
-    node.insertAdjacentHTML('beforeend', `<span class="dot" style="left:${x}%;top:${y}%"></span>`);
-    say.innerHTML = `Vòng ${round}, lần ${cur + 1}. A chỉ vào <b>${esc(ITEMS[s.i].n)}</b>: "Có phải cái này không?"`;
-    yes.disabled = no.disabled = false; busy = false;
-  }
-  function answer(guess) {
-    if (busy) return; busy = true; yes.disabled = no.disabled = true;
-    const s = steps[cur], right = guess === s.ans;
-    tot++; if (right) { ok++; streak++; best = Math.max(best, streak); } else streak = 0;
-    el.querySelector('#pg-ok').textContent = ok; el.querySelector('#pg-tot').textContent = tot;
-    el.querySelector('#pg-st').textContent = streak; el.querySelector('#pg-best').textContent = best;
-    say.innerHTML += `<br>B: <b>${s.ans ? 'Phải! Chính là nó.' : 'Không phải.'}</b>`;
-    fb.className = 'fb ' + (right ? 'ok' : 'no');
-    fb.textContent = right ? 'Bạn đoán đúng.' : 'Sai rồi, để ý kỹ hơn nhé.';
-    if (s.ans) {
-      itemsEl.querySelector('#pg-i' + s.i).classList.add('yes');
-      if (streak >= opts.win) fb.textContent += ` Chuỗi ${streak} lần đúng: có vẻ bạn đã nắm được mẹo!`;
-      setTimeout(newRound, 1600);
-    } else { cur++; setTimeout(show, 1000); }
-  }
-  yes.onclick = () => answer(true); no.onclick = () => answer(false);
-  newRound();
-}
-
-/* ---------- Các vòng chơi ---------- */
-const blackRound = () => {
-  const plain = ITEMS.map((x, i) => i).filter(i => !ITEMS[i].black);
-  const blacks = ITEMS.map((x, i) => i).filter(i => ITEMS[i].black);
-  const t = plain[rnd(plain.length)];
-  const decoys = shuffle(plain.filter(i => i !== t)).slice(0, 1 + rnd(4));
-  return [...decoys.map(i => ({ i, ans: false })), { i: blacks[rnd(blacks.length)], ans: false }, { i: t, ans: true }];
-};
-const nineRound = () => {
-  const t = rnd(9);
-  const others = shuffle([...Array(9).keys()].filter(i => i !== t));
-  return [{ i: others[0], mark: t, ans: false }, ...others.slice(1, 2 + rnd(4)).map(i => ({ i, mark: rnd(9), ans: false })), { i: t, mark: rnd(9), ans: true }];
-};
-
-/* ---------- Đi dã ngoại ---------- */
-const first = s => s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '')[0] || '';
-function picnicGame(el) {
-  el.innerHTML = `
-    <h3>Thử sức: cùng Minh đi dã ngoại</h3>
-    <p class="muted">Minh là người dẫn. Bạn nói tên mình và món muốn mang, Minh sẽ bảo có được mang hay không. Tìm ra luật!</p>
-    <ul class="log" id="pc-ex">
-      <li>Minh: "Tôi tên Minh, tôi mang <b>mì tôm</b>." Được mang.</li>
-      <li>Lan: "Tôi tên Lan, tôi mang <b>bánh mì</b>." Không được.</li>
-      <li>Lan: "Tôi tên Lan, tôi mang <b>lều</b>." Được mang.</li>
-    </ul>
-    <form id="pc-f">
-      <div class="two">
-        <div><label for="pc-name">Tên bạn</label><input id="pc-name" autocomplete="off" placeholder="Ví dụ: Hoa"></div>
-        <div><label for="pc-item">Món muốn mang</label><input id="pc-item" autocomplete="off" placeholder="Ví dụ: hoa quả"></div>
-      </div>
-      <div class="row" style="margin-top:12px"><button class="btn">Hỏi Minh</button></div>
-    </form>
-    <p class="fb" id="pc-fb"></p>
-    <ul class="log" id="pc-log"></ul>`;
-  const name = el.querySelector('#pc-name'), item = el.querySelector('#pc-item'), fb = el.querySelector('#pc-fb'), log = el.querySelector('#pc-log');
-  try { name.value = localStorage.getItem('gb-name') || ''; } catch (e) {}
-  el.querySelector('#pc-f').onsubmit = e => {
-    e.preventDefault();
-    const n = name.value.trim(), it = item.value.trim();
-    if (!n || !it) { fb.className = 'fb no'; fb.textContent = 'Nhập cả tên và món đồ nhé.'; return; }
-    try { localStorage.setItem('gb-name', n); } catch (e) {}
-    const good = first(n) === first(it);
-    fb.className = 'fb ' + (good ? 'ok' : 'no');
-    fb.textContent = good ? `Minh: "Được! ${it} mang đi được."` : `Minh: "Tiếc quá, không mang ${it} được."`;
-    log.insertAdjacentHTML('afterbegin', `<li>${esc(n)}: "${esc(it)}". ${good ? 'Được mang.' : 'Không được.'}</li>`);
-    item.value = ''; item.focus();
-  };
-}
-
-/* ---------- Cánh hoa quanh nhụy ---------- */
-const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-const die = v => `<svg viewBox="0 0 60 60" role="img" aria-label="Xúc xắc ${v}"><rect x="3" y="3" width="54" height="54" rx="11" fill="#fff" stroke="#a3122c" stroke-width="3"/>${PIPS[v].map(p => `<circle cx="${15 + (p % 3) * 15}" cy="${15 + Math.floor(p / 3) * 15}" r="5.5" fill="${v === 1 ? '#c21d3a' : '#1b1414'}"/>`).join('')}</svg>`;
-function petalsGame(el) {
-  let dice = [], streak = 0, ok = 0, tot = 0;
-  el.innerHTML = `
-    <h3>Thử sức: có bao nhiêu cánh hoa?</h3>
-    <p class="muted">Gieo 5 viên xúc xắc. Đoán con số đúng. Luật chỉ nằm trong tên trò chơi. Đúng 6 lần liên tiếp là bạn đã giải được.</p>
-    <div class="dice" id="pt-d"></div>
-    <form id="pt-f" class="row">
-      <label for="pt-in" style="margin:0">Số cánh hoa:</label>
-      <input id="pt-in" type="number" min="0" max="20" inputmode="numeric" style="width:110px">
-      <button class="btn">Đoán</button>
-      <button class="btn ghost" type="button" id="pt-skip">Gieo lại</button>
-    </form>
-    <p class="fb" id="pt-fb"></p>
-    <div class="stats"><span>Đúng <b id="pt-ok">0</b>/<b id="pt-tot">0</b></span><span>Chuỗi đúng <b id="pt-st">0</b></span></div>`;
-  const input = el.querySelector('#pt-in'), fb = el.querySelector('#pt-fb');
-  const roll = () => { dice = Array.from({ length: 5 }, () => 1 + rnd(6)); el.querySelector('#pt-d').innerHTML = dice.map(die).join(''); input.value = ''; };
-  const answer = () => dice.reduce((s, v) => s + (v === 3 ? 2 : v === 5 ? 4 : 0), 0);
-  el.querySelector('#pt-f').onsubmit = e => {
-    e.preventDefault();
-    if (input.value === '') return;
-    const a = answer(), right = +input.value === a;
-    tot++; if (right) { ok++; streak++; } else streak = 0;
-    fb.className = 'fb ' + (right ? 'ok' : 'no');
-    fb.textContent = right ? `Đúng, có ${a} cánh hoa.${streak >= 6 ? ' Bạn đã giải được trò này!' : ''}` : `Chưa đúng. Lần này có ${a} cánh hoa.`;
-    el.querySelector('#pt-ok').textContent = ok; el.querySelector('#pt-tot').textContent = tot; el.querySelector('#pt-st').textContent = streak;
-    roll();
-  };
-  el.querySelector('#pt-skip').onclick = roll;
-  roll();
-}
-
-/* ---------- Kéo chéo hay không chéo ---------- */
-function scene(legsX, open) {
-  const legs = legsX
-    ? `<path d="M150 214 L196 238 L200 300" stroke="#2b3a67" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M178 214 L132 236 L124 262" stroke="#3a4c86" stroke-width="18" fill="none" stroke-linecap="round"/><ellipse cx="206" cy="304" rx="16" ry="7" fill="#1b1414"/><ellipse cx="118" cy="266" rx="14" ry="7" fill="#1b1414"/>`
-    : `<path d="M150 214 L146 300" stroke="#2b3a67" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M178 214 L184 300" stroke="#3a4c86" stroke-width="18" fill="none" stroke-linecap="round"/><ellipse cx="140" cy="304" rx="15" ry="7" fill="#1b1414"/><ellipse cx="192" cy="304" rx="15" ry="7" fill="#1b1414"/>`;
-  const sc = open
-    ? `<g transform="translate(262 150)"><path d="M0 0 L46 -22" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/><path d="M0 0 L46 18" stroke="#c3cad1" stroke-width="6" stroke-linecap="round"/><circle cx="-8" cy="-6" r="8" fill="none" stroke="#c21d3a" stroke-width="5"/><circle cx="-8" cy="8" r="8" fill="none" stroke="#c21d3a" stroke-width="5"/></g>`
-    : `<g transform="translate(262 150)"><path d="M0 -2 L50 -4" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/><path d="M0 3 L50 1" stroke="#c3cad1" stroke-width="6" stroke-linecap="round"/><circle cx="-8" cy="-6" r="8" fill="none" stroke="#c21d3a" stroke-width="5"/><circle cx="-8" cy="8" r="8" fill="none" stroke="#c21d3a" stroke-width="5"/></g>`;
-  return `<svg class="scene" viewBox="0 0 340 330" role="img" aria-label="Người đang đưa cây kéo">
-    <ellipse cx="170" cy="312" rx="120" ry="12" fill="#0001"/>
-    <rect x="112" y="200" width="100" height="16" rx="6" fill="#8a5a3b"/><rect x="118" y="214" width="8" height="96" fill="#6e4529"/><rect x="198" y="214" width="8" height="96" fill="#6e4529"/>
-    ${legs}
-    <path d="M134 120 q30-20 60 0 l8 92 h-76z" fill="#e2574c"/>
-    <path d="M196 132 L252 152" stroke="#e2574c" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="153" r="9" fill="#f0c39d"/>
-    <path d="M138 134 L124 190" stroke="#c8473d" stroke-width="16" stroke-linecap="round"/>
-    <circle cx="164" cy="92" r="28" fill="#f0c39d"/><path d="M136 88 q4-32 30-30 q26 0 26 30 q-12-14-30-14 q-16 0-26 14z" fill="#2a1a12"/>
-    <circle cx="156" cy="94" r="3" fill="#1b1414"/><circle cx="174" cy="94" r="3" fill="#1b1414"/><path d="M158 106 q6 5 12 0" stroke="#1b1414" stroke-width="2.5" fill="none"/>
-    ${sc}</svg>`;
-}
-function scissorsGame(el) {
-  let legs = false, open = false, ok = 0, tot = 0, streak = 0;
-  el.innerHTML = `
-    <h3>Thử sức: chéo hay không chéo?</h3>
-    <p class="muted">Người dẫn đưa cây kéo cho bạn. Theo luật của trò chơi, lần đưa này là "chéo" hay "không chéo"? Đúng 6 lần liên tiếp là bạn đã nắm được mẹo.</p>
-    <div id="sc-scene"></div>
-    <div class="row"><button class="btn" id="sc-x">Đưa kéo chéo</button><button class="btn ghost" id="sc-o">Không chéo</button></div>
-    <p class="fb" id="sc-fb"></p>
-    <div class="stats"><span>Đúng <b id="sc-ok">0</b>/<b id="sc-tot">0</b></span><span>Chuỗi đúng <b id="sc-st">0</b></span></div>`;
-  const fb = el.querySelector('#sc-fb');
-  const deal = () => { legs = Math.random() < .5; open = Math.random() < .5; el.querySelector('#sc-scene').innerHTML = scene(legs, open); };
-  const pick = g => {
-    const right = g === legs;
-    tot++; if (right) { ok++; streak++; } else streak = 0;
-    fb.className = 'fb ' + (right ? 'ok' : 'no');
-    fb.textContent = (right ? 'Đúng! ' : 'Sai. ') + `Lần vừa rồi là "${legs ? 'chéo' : 'không chéo'}".` + (streak >= 6 ? ' Bạn đã nắm được mẹo!' : '');
-    el.querySelector('#sc-ok').textContent = ok; el.querySelector('#sc-tot').textContent = tot; el.querySelector('#sc-st').textContent = streak;
-    deal();
-  };
-  el.querySelector('#sc-x').onclick = () => pick(true);
-  el.querySelector('#sc-o').onclick = () => pick(false);
-  deal();
-}
-
-
-/* ---------- Trò "phán xét" chung: nhập, người dẫn trả lời có/không ---------- */
-function judgeGame(el, o) {
-  el.innerHTML = `
-    <h3>${o.title}</h3>
-    <p class="muted">${o.intro}</p>
-    <ul class="log">${o.examples.map(x => `<li>${x}</li>`).join('')}</ul>
-    <form id="jg-f">
-      <div class="two" style="grid-template-columns:repeat(${o.fields.length},minmax(0,1fr))">${o.fields.map((f, i) => `<div><label for="jg-${i}">${f.l}</label><input id="jg-${i}" autocomplete="off" ${f.a || ''} placeholder="${f.p}"></div>`).join('')}</div>
-      <div class="row" style="margin-top:12px"><button class="btn">${o.btn}</button></div>
-    </form>
-    <p class="fb" id="jg-fb"></p>
-    <ul class="log" id="jg-log"></ul>`;
-  const ins = o.fields.map((f, i) => el.querySelector('#jg-' + i)), fb = el.querySelector('#jg-fb');
-  el.querySelector('#jg-f').onsubmit = e => {
-    e.preventDefault();
-    const v = ins.map(x => x.value.trim());
-    if (v.some(x => x === '')) { fb.className = 'fb no'; fb.textContent = 'Điền đủ các ô nhé.'; return; }
-    const r = o.check(v);
-    if (r === null) { fb.className = 'fb no'; fb.textContent = o.invalid; return; }
-    fb.className = 'fb ' + (r ? 'ok' : 'no');
-    fb.textContent = o.say(v, r);
-    el.querySelector('#jg-log').insertAdjacentHTML('afterbegin', `<li>${esc(o.show(v))}: ${r ? 'Có' : 'Không'}</li>`);
-    ins.forEach(x => x.value = ''); ins[0].focus();
-  };
-}
-const toned = w => /[̣̀́̃̉]/.test(w.normalize('NFD'));
-
-
-/* ---------- Thám tử quy luật ---------- */
-const SH = ['tròn', 'vuông', 'tam giác'], CO = [['đỏ', '#d62828'], ['xanh', '#1d4ed8'], ['vàng', '#f2b705']];
-const shape = ([k, c]) => `<svg viewBox="0 0 40 40" aria-hidden="true">${k === 0 ? `<circle cx="20" cy="20" r="15" fill="${CO[c][1]}"/>` : k === 1 ? `<rect x="6" y="6" width="28" height="28" rx="3" fill="${CO[c][1]}"/>` : `<path d="M20 4 L36 34 H4z" fill="${CO[c][1]}"/>`}</svg>`;
-const cnt = (a, f) => a.filter(f).length;
-const RULES = [
-  ['Có ít nhất một hình tròn.', a => a.some(x => x[0] === 0)],
-  ['Không có hình nào màu vàng.', a => !a.some(x => x[1] === 2)],
-  ['Hình đầu tiên và hình cuối cùng cùng màu.', a => a[0][1] === a[3][1]],
-  ['Số hình tam giác nhiều hơn số hình vuông.', a => cnt(a, x => x[0] === 2) > cnt(a, x => x[0] === 1)],
-  ['Có một hình đỏ đứng ngay trước một hình xanh.', a => a.some((x, i) => i < 3 && x[1] === 0 && a[i + 1][1] === 1)],
-  ['Không có hai hình cạnh nhau cùng loại.', a => a.every((x, i) => i === 0 || x[0] !== a[i - 1][0])],
-  ['Có đúng hai màu.', a => new Set(a.map(x => x[1])).size === 2],
-  ['Hình thứ hai là hình vuông hoặc màu đỏ.', a => a[1][0] === 1 || a[1][1] === 0],
-];
-function detectiveGame(el) {
-  let rule, card, ans, streak = 0, solved = 0;
-  el.innerHTML = `
-    <h3>Thử sức: thẻ này có hợp luật không?</h3>
-    <p class="muted">Mỗi vòng có một luật bí mật mới về dãy 4 hình. Xem ví dụ, rồi đoán từng thẻ. Đúng 8 lần liên tiếp là bạn đã phá được luật.</p>
-    <div class="ex" id="dt-ex"></div>
-    <div class="cardrow big" id="dt-c"></div>
-    <div class="row"><button class="btn" id="dt-y">Hợp luật</button><button class="btn ghost" id="dt-n">Không hợp</button></div>
-    <p class="fb" id="dt-fb"></p>
-    <div class="stats"><span>Chuỗi đúng <b id="dt-st">0</b>/8</span><span>Luật đã phá <b id="dt-sv">0</b></span></div>
-    <div class="row" style="margin-top:12px"><button class="btn ghost" id="dt-give">Chịu, cho xem luật</button></div>
-    <ul class="log" id="dt-log"></ul>`;
-  const fb = el.querySelector('#dt-fb'), log = el.querySelector('#dt-log');
-  const gen = () => Array.from({ length: 4 }, () => [rnd(3), rnd(3)]);
-  const want = w => { for (let i = 0; i < 400; i++) { const a = gen(); if (rule[1](a) === w) return a; } return gen(); };
-  const row = (a, ok) => `<div class="cardrow">${a.map(shape).join('')}<span>${ok ? 'Có' : 'Không'}</span></div>`;
-  const next = () => { ans = Math.random() < .5; card = want(ans); el.querySelector('#dt-c').innerHTML = card.map(shape).join(''); };
-  const newRule = () => {
-    let r; do r = RULES[rnd(RULES.length)]; while (r === rule); rule = r; streak = 0;
-    el.querySelector('#dt-ex').innerHTML = '<b>Ví dụ:</b>' + row(want(true), 1) + row(want(false), 0);
-    el.querySelector('#dt-st').textContent = 0; log.innerHTML = ''; next();
-  };
-  const pick = g => {
-    const right = g === ans;
-    streak = right ? streak + 1 : 0;
-    log.insertAdjacentHTML('afterbegin', `<li>${row(card, ans)}</li>`);
-    if (streak >= 8) { solved++; fb.className = 'fb ok'; fb.textContent = `Phá được luật! Luật là: ${rule[0]} Sang luật mới.`; el.querySelector('#dt-sv').textContent = solved; newRule(); return; }
-    fb.className = 'fb ' + (right ? 'ok' : 'no');
-    fb.textContent = right ? 'Đúng!' : `Sai, thẻ đó ${ans ? 'hợp luật' : 'không hợp luật'}.`;
-    el.querySelector('#dt-st').textContent = streak; next();
-  };
-  el.querySelector('#dt-y').onclick = () => pick(true);
-  el.querySelector('#dt-n').onclick = () => pick(false);
-  el.querySelector('#dt-give').onclick = () => { fb.className = 'fb no'; fb.textContent = `Luật là: ${rule[0]} Sang luật mới.`; newRule(); };
-  newRule();
-}
-
-/* ---------- Danh sách trò chơi ---------- */
-const GAMES = [
-  { id: 'black-magic', t: 'Ma thuật đen', s: 'A hỏi "có phải cái này không?", B luôn đoán đúng món đồ khán giả đã chọn.', p: '2 người dẫn + khán giả', play: 1,
-    how: ['Người B (người "đọc ý nghĩ") ra khỏi phòng.', 'Khán giả chọn một món đồ bất kỳ trong phòng và nói cho người A biết.', 'B quay lại. A lần lượt chỉ vào từng món đồ và hỏi: "Có phải cái này không?"', 'B trả lời "Không phải" cho đến khi đúng món, rồi khẳng định "Phải!".', 'Khán giả đoán mẹo. Ai đoán được thì có thể thay B thử một lượt.'],
-    secret: ['Món được hỏi <b>ngay sau một món màu đen</b> chính là món khán giả đã chọn.', 'A không bao giờ chỉ vào món màu đen nào trước đó. Khi chỉ món màu đen, B nói "Không phải" và biết món kế tiếp là đúng.', 'Nếu món khán giả chọn chính là đồ màu đen, A chỉ một món đen khác trước rồi mới chỉ nó.'],
-    tips: ['Chỉ vài món ngẫu nhiên trước khi chỉ món đen để khán giả không thấy quy luật.', 'Đổi biến thể sau vài lượt để khán giả khó đoán: <b>Ma thuật đỏ</b> (sau món màu đỏ), <b>Ma thuật bốn chân</b> (sau món có bốn chân như ghế, bàn), hay <b>Ma thuật kim loại</b>.', 'Để khán giả bối rối hơn, B có thể "tập trung", nhắm mắt, giả vờ cảm nhận năng lượng.'],
-    game: el => predictGame(el, blackRound, { intro: 'Bạn là khán giả. A chỉ lần lượt từng món, bạn đoán trước B sẽ trả lời gì. Đúng 6 lần liên tiếp là bạn đã nắm được mẹo.', win: 6 }) },
-  { id: 'nine-squares', t: 'Ma thuật 9 ô', s: '9 món xếp thành lưới 3×3, B nói đúng món được chọn dù A chỉ lung tung.', p: '2 người dẫn + khán giả', play: 1,
-    how: ['Xếp 9 món đồ (sách, thẻ bài, cốc...) thành lưới 3 hàng 3 cột.', 'B ra ngoài. Khán giả chọn một món.', 'B quay lại. A dùng một cây que hoặc ngón tay chạm vào các món, mỗi lần hỏi "Có phải cái này không?"', 'B nói đúng món được chọn.'],
-    secret: ['Chỉ <b>lần chạm đầu tiên</b> mới quan trọng.', 'Mỗi món đồ cũng được coi như một lưới 3×3 thu nhỏ. A chạm vào <b>vị trí trên món đồ</b> tương ứng với vị trí món được chọn trong lưới lớn: chạm góc trên bên trái của món đồ nghĩa là món ở góc trên bên trái, chạm chính giữa nghĩa là món ở giữa.', 'Sau lần chạm đầu, A chạm tùy ý vài món nữa rồi chạm vào món đúng.'],
-    tips: ['Lần chạm đầu không nên rơi vào món đúng, nếu không mẹo trở nên quá rõ.', 'Đổi chỗ các món sau mỗi lượt để khán giả nghĩ bí mật nằm ở thứ tự đồ vật.'],
-    game: el => predictGame(el, nineRound, { intro: 'Chấm đỏ cho biết A chạm vào đâu trên món đồ. Đoán trước B sẽ trả lời gì. Đúng 6 lần liên tiếp là bạn đã nắm được mẹo.', win: 6 }) },
-  { id: 'picnic', t: 'Đi dã ngoại', s: 'Ai cũng muốn mang đồ đi dã ngoại, nhưng chỉ vài món được chấp nhận.', p: '3 người trở lên', play: 1,
-    how: ['Người dẫn nói: "Tôi đi dã ngoại và tôi mang theo..." kèm một món đồ.', 'Lần lượt từng người nói: "Tôi tên ___, tôi mang theo ___".', 'Người dẫn trả lời "Được mang" hoặc "Không được mang".', 'Chơi đến khi mọi người tìm ra luật. Ai đoán ra thì tiếp tục chơi mà đừng nói luật cho người khác.'],
-    secret: ['Món đồ được mang khi <b>chữ cái đầu của món trùng với chữ cái đầu tên người nói</b>. Lan mang lều được, Lan mang bánh mì thì không.', 'Trong bản thử sức, dấu thanh được bỏ qua và Đ được coi như D.'],
-    tips: ['Biến thể khó hơn: chữ cái <b>cuối</b> của tên, món có đúng <b>hai chữ</b> ("bánh mì" được, "lều" không), hoặc món có màu giống áo người nói.', 'Người dẫn nên tự nêu thêm vài ví dụ đúng cho mỗi vòng để gợi ý.'],
-    game: picnicGame },
-  { id: 'scissors', t: 'Kéo chéo hay không chéo', s: 'Chuyền cây kéo và nói "chéo" hoặc "không chéo". Đố bạn biết vì sao.', p: '3 người trở lên', play: 1,
-    how: ['Mọi người ngồi thành vòng tròn và chuyền một cây kéo.', 'Mỗi người khi đưa kéo nói: "Tôi đưa kéo chéo" hoặc "Tôi đưa kéo không chéo".', 'Người dẫn xác nhận người đó nói đúng hay sai.', 'Ai hiểu luật thì tiếp tục chơi để làm nhiễu những người còn lại.'],
-    secret: ['Không liên quan tới cây kéo! "Chéo" nghĩa là <b>người đưa kéo đang ngồi bắt chéo chân</b>.', 'Người biết mẹo cố tình mở hoặc khép kéo thật rõ ràng để đánh lạc hướng.'],
-    tips: ['Biến thể: "bắt chéo tay", hay "khoanh tay khi đưa".', 'Làm động tác bắt chéo chân thật tự nhiên, đừng thay đổi tư thế ngay trước khi đưa.'],
-    game: scissorsGame },
-  { id: 'petals', t: 'Cánh hoa quanh nhụy', s: 'Gieo 5 viên xúc xắc và hỏi: có bao nhiêu cánh hoa?', p: '2 người trở lên', play: 1,
-    how: ['Người dẫn gieo 5 viên xúc xắc.', 'Người dẫn nói số cánh hoa (luôn là số chẵn, có thể bằng 0).', 'Mọi người thử đoán ở các lần gieo sau.', 'Câu gợi ý duy nhất: "Tên của trò chơi chính là luật chơi."'],
-    secret: ['"Nhụy hoa" là chấm ở giữa mặt xúc xắc. Chỉ những mặt có chấm giữa mới là "bông hoa": 1, 3 và 5.', '"Cánh hoa" là các chấm <b>xung quanh</b> chấm giữa. Mặt 3 có 2 cánh, mặt 5 có 4 cánh, mặt 1 có 0 cánh.', 'Cộng tất cả lại là ra đáp án.'],
-    tips: ['Đừng giải thích. Chỉ nhắc lại câu "tên trò chơi là luật chơi".', 'Có người mất cả buổi mới đoán ra, đó là phần thú vị.'],
-    game: petalsGame },
-
-  { id: 'picky', t: 'Người kén chọn', s: 'Tôi thích cam nhưng không thích táo. Tôi thích trăng nhưng không thích mặt trời. Vì sao?', p: '3 người trở lên', play: 1,
-    how: ['Người dẫn nói các câu kiểu: "Tôi thích ___ nhưng không thích ___".', 'Mọi người lần lượt hỏi: "Bạn có thích ___ không?"', 'Người dẫn trả lời "Có" hoặc "Không" theo luật bí mật.', 'Ai nghĩ mình đã hiểu thì tự nói một câu "Tôi thích... nhưng không thích..." để người dẫn kiểm tra.'],
-    secret: ['Người kén chọn chỉ thích những thứ mà tên <b>không có dấu thanh</b> nào (toàn thanh ngang): cam, trăng, cơm, xe đua, con heo.', 'Có dấu sắc, huyền, hỏi, ngã, nặng là không thích: táo, mặt trời, phở, con mèo.', 'Dấu mũ, dấu móc, dấu trăng (â, ơ, ă) và chữ đ không tính là dấu thanh.'],
-    tips: ['Đưa các cặp gần nghĩa để đánh lạc hướng: thích "trăng" mà không thích "sao", thích "heo" mà không thích "lợn".', 'Mọi người thường đoán theo màu sắc, đồ ăn hay số chữ. Cứ để họ đoán nhầm một lúc.', 'Biến thể: chỉ thích từ có đúng <b>một tiếng</b>, hoặc từ có chữ "a".'],
-    game: el => judgeGame(el, { title: 'Thử sức: bạn có thích cái này không?', intro: 'Nhập một thứ bất kỳ, người kén chọn sẽ nói có thích hay không. Tìm ra luật!', btn: 'Hỏi thử',
-      examples: ['Thích <b>cam</b>, không thích <b>táo</b>.', 'Thích <b>trăng</b>, không thích <b>mặt trời</b>.', 'Thích <b>con heo</b>, không thích <b>con lợn</b>.'],
-      fields: [{ l: 'Bạn có thích...', p: 'Ví dụ: kem' }], check: v => !toned(v[0]), invalid: '',
-      say: (v, r) => r ? `"Có, tôi thích ${v[0]}!"` : `"Không, tôi không thích ${v[0]}."`, show: v => v[0] }) },
-  { id: 'three-numbers', t: 'Ba con số', s: '"2, 4, 6" hợp luật. Bạn đưa ra bộ ba số khác để tìm luật của người dẫn.', p: '2 người trở lên', play: 1,
-    how: ['Người dẫn nghĩ một luật cho bộ ba số và cho ví dụ: "2, 4, 6 hợp luật".', 'Người chơi đưa ra bộ ba số bất kỳ, người dẫn chỉ nói "Có" hoặc "Không".', 'Khi chắc chắn, người chơi nói luật. Đoán sai một lần là mất lượt.'],
-    secret: ['Luật chỉ đơn giản là: <b>ba số tăng dần</b>. 1, 2, 3 có; 5, 50, 500 có; 6, 4, 2 không.', 'Hầu hết mọi người đoán "cộng thêm 2" hoặc "số chẵn" và chỉ thử những bộ số khớp với giả thuyết của mình, nên mãi không phát hiện ra luật thật đơn giản hơn.', 'Đây là thí nghiệm tâm lý nổi tiếng của Peter Wason (1960) về thiên kiến xác nhận.'],
-    tips: ['Khuyến khích mọi người thử cả những bộ số mà họ <b>nghĩ là sẽ sai</b>: đó mới là cách tìm ra luật.', 'Người dẫn có thể tự đặt luật khác như "số giữa lớn nhất".'],
-    game: el => judgeGame(el, { title: 'Thử sức: bộ ba số này có hợp luật?', intro: 'Ví dụ hợp luật: 2, 4, 6. Nhập ba số bất kỳ để kiểm tra giả thuyết của bạn.', btn: 'Kiểm tra',
-      examples: ['<b>2, 4, 6</b>: Có'],
-      fields: [{ l: 'Số thứ nhất', p: '2', a: 'inputmode="decimal"' }, { l: 'Số thứ hai', p: '4', a: 'inputmode="decimal"' }, { l: 'Số thứ ba', p: '6', a: 'inputmode="decimal"' }],
-      check: v => { const n = v.map(Number); return n.some(isNaN) ? null : n[0] < n[1] && n[1] < n[2]; }, invalid: 'Chỉ nhập số thôi nhé.',
-      say: (v, r) => r ? `${v.join(', ')}: hợp luật.` : `${v.join(', ')}: không hợp luật.`, show: v => v.join(', ') }) },
-  { id: 'number-magic', t: 'Ma thuật số', s: 'Khán giả chọn một số từ 1 đến 10. A nói một câu, B đoán đúng con số.', p: '2 người dẫn + khán giả',
-    how: ['B ra ngoài. Khán giả chọn một số từ 1 đến 10 và nói với A.', 'B quay lại. A nói một câu vu vơ để "truyền ý nghĩ", ví dụ: "Tập trung nhé."', 'B nhắm mắt suy nghĩ rồi nói đúng con số.'],
-    secret: ['Con số chính là <b>số tiếng trong câu đầu tiên</b> A nói sau khi B quay lại. "Tập trung nhé" có 3 tiếng nên số là 3.', 'Với số 1, A chỉ nói một tiếng như "Đây!" hay "Mời!".'],
-    tips: ['A nên chuẩn bị sẵn câu cho từng số để nói thật tự nhiên.', 'Biến thể: số ngón tay A để lộ trên đùi, hoặc số lần A gõ nhẹ ngón tay.'] },
-
-  { id: 'detective', t: 'Thám tử quy luật', s: 'Dãy hình nào hợp luật, dãy nào không? Mỗi vòng một luật bí mật mới.', p: '2 người trở lên', play: 1,
-    how: ['Người dẫn nghĩ một luật về dãy đồ vật (hình, màu, thứ tự) và xếp một dãy hợp luật, một dãy không hợp luật làm mẫu.', 'Người chơi lần lượt xếp một dãy mới và hỏi: "Dãy này có hợp luật không?"', 'Người dẫn chỉ trả lời "Có" hoặc "Không".', 'Ai đoán đúng luật trước thì thắng và làm người dẫn vòng sau.'],
-    secret: ['Không có một luật cố định: người dẫn tự đặt. Luật hay là luật <b>ngắn gọn nhưng không ai nghĩ tới</b>, ví dụ "hình đầu và hình cuối cùng màu".', 'Bản thử sức có 8 luật như: có ít nhất một hình tròn, không có hình màu vàng, có đúng hai màu, không có hai hình cạnh nhau cùng loại...'],
-    tips: ['Ngoài đời có thể dùng thẻ bài, nắp chai, kẹo nhiều màu để xếp dãy.', 'Tránh luật đếm phức tạp: luật phải nói được trong một câu.', 'Gợi ý cho người chơi: thử cả những dãy mà mình đoán là <b>không hợp</b> luật.'],
-    game: detectiveGame },
-  { id: 'moon', t: 'Lên mặt trăng', s: '"Tôi lên mặt trăng và mang theo cái thìa." Có người được đi, có người không. Vì sao?', p: '3 người trở lên',
-    how: ['Người dẫn nói: "Ừm, tôi lên mặt trăng và mang theo một cái thìa."', 'Lần lượt từng người nói: "Tôi lên mặt trăng và mang theo ___".', 'Người dẫn bảo người đó được đi hay không.', 'Ai hiểu luật thì tiếp tục chơi và đừng nói ra.'],
-    secret: ['Món đồ không quan trọng. Người nói được đi khi <b>bắt đầu câu bằng tiếng "Ừm"</b>.', 'Người dẫn luôn nói "Ừm" thật nhẹ, như một tiếng ngập ngừng bình thường, để không ai để ý.'],
-    tips: ['Thỉnh thoảng nói món đồ thật kỳ quặc như "con voi" để mọi người dồn chú ý vào món đồ.', 'Biến thể: được đi khi người nói hắng giọng trước, hoặc khi nói "Được rồi" đầu câu.'] },
-  { id: 'sticks', t: 'Que diêm', s: 'Người dẫn xếp que diêm thành hình rồi hỏi: "Đây là số mấy?". Đáp án chẳng liên quan gì đến que diêm.', p: '2 người trở lên',
-    how: ['Người dẫn xếp vài que diêm (hoặc bút, đũa) thành một hình bất kỳ trên bàn.', 'Người dẫn hỏi: "Đây là số mấy?" rồi tự công bố đáp án.', 'Làm vài lần với nhiều hình khác nhau, sau đó để mọi người thử đoán.'],
-    secret: ['Đáp án là <b>số ngón tay người dẫn đang để duỗi trên bàn</b> sau khi xếp xong, không phải số que hay hình dạng.', 'Bàn tay đặt hờ cạnh que diêm trông rất tự nhiên nên gần như không ai để ý.'],
-    tips: ['Xếp hình thật cầu kỳ, có lúc 3 que là "số 8" để mọi người đi tìm quy luật hình học.', 'Nếu có người phụ biết luật, họ có thể "đoán đúng" nhiều lần để cả nhóm càng rối.'] },
-  { id: 'who-touched', t: 'Ai đã chạm vào?', s: 'Khi B ra ngoài, một người chạm vào món đồ. B quay lại và chỉ đúng người đó.', p: '2 người dẫn + nhóm',
-    how: ['B ra khỏi phòng.', 'Một người trong nhóm chạm vào một món đồ (hoặc vào đầu A).', 'B quay lại, đặt tay lên vai từng người, "cảm nhận năng lượng".', 'B chỉ ra người đã chạm.'],
-    secret: ['A <b>bắt chước tư thế</b> của người đã chạm: cùng bắt chéo chân, cùng chống cằm, cùng để tay lên đùi...', 'B chỉ cần nhìn A rồi tìm người có tư thế giống hệt.'],
-    tips: ['A nên ngồi tự nhiên từ đầu, sau đó âm thầm chỉnh tư thế dần.', 'Nếu có nhiều người cùng tư thế, A thêm chi tiết nhỏ như nghiêng đầu.'] },
-  { id: 'johnny', t: 'Johnny ơi', s: 'Đọc "Johnny, Johnny, Johnny... ối!" trên các ngón tay. Bạn làm lại có đúng không?', p: '2 người trở lên',
-    how: ['Người dẫn xòe một bàn tay, dùng ngón trỏ tay kia chạm lần lượt từng đầu ngón và nói "Johnny" ở mỗi ngón.', 'Khi tới khe giữa ngón trỏ và ngón cái, trượt xuống và nói "Ối!", rồi đi ngược lại.', 'Cuối cùng người dẫn khoanh tay hoặc đặt tay lên bàn và hỏi: "Bạn làm lại được không?"', 'Ai làm lại sẽ bị bảo là sai, dù các động tác giống hệt.'],
-    secret: ['Phần đếm ngón tay chỉ là đánh lạc hướng. Điều thật sự quan trọng là <b>động tác cuối cùng</b>: khoanh tay sau khi làm xong.', 'Người làm lại đúng phải làm đúng động tác cuối đó.'],
-    tips: ['Diễn phần "Johnny ơi" càng cầu kỳ, khán giả càng tập trung nhầm chỗ.', 'Đổi động tác kết thúc (gõ bàn, gãi tai) sau vài lượt.'] },
-  { id: 'first-letters', t: 'Ma thuật chữ cái', s: 'A nói chuyện với B vài câu, B đoán ra món đồ khán giả nghĩ trong đầu.', p: '2 người dẫn + khán giả',
-    how: ['B ra ngoài. Khán giả nói cho A một từ ngắn, ví dụ "MÈO".', 'B quay lại. A trò chuyện vu vơ với B vài câu.', 'B nói ra từ khán giả đã chọn.'],
-    secret: ['<b>Chữ cái đầu tiên của mỗi câu</b> A nói ghép lại thành từ bí mật: "<b>M</b>ời bạn đoán. <b>E</b>m nghĩ kỹ chưa? <b>O</b>, khó đấy." thành M, E, O.', 'Hai người thống nhất từ trước: câu cuối luôn bắt đầu bằng "Nào" hay "Được rồi" để báo hiệu kết thúc (chữ này không tính).', 'Dấu chữ có thể bỏ qua, B tự ghép từ có nghĩa.'],
-    tips: ['Chọn từ ngắn 3 đến 4 chữ cái để A không phải nói quá nhiều câu.', 'Luyện trước với nhau vài lần để A nói câu thật tự nhiên.'] },
-];
 
 /* ---------- Hình minh họa sân khấu ---------- */
 const STAGE = `<svg class="stage" viewBox="0 0 600 430" role="img" aria-label="Sân khấu ảo thuật với rèm đỏ và các đồ vật trên bàn, một chiếc mũ đen ở giữa">
@@ -481,56 +142,177 @@ ${[0, 1, 2, 3].map(i => `<path d="M${610 - i * 34} 0 q-20 180 4 430 h-40 q20-250
 <path d="M462 198 q22 -6 30 10 q6 16 -10 22 l-20 0 q-10-14 0-32z" fill="#f0c39d"/>
 </svg>`;
 
-/* ---------- Giao diện ---------- */
-const app = $('#app');
-function home() {
-  document.title = 'GameBook ma thuật';
-  app.innerHTML = `
-  <section class="band hero"><div class="wrap">
+
+
+const GROUPS = [
+  { t: 'Ảo thuật hai người', d: 'Quản trò và một người phụ thông đồng với nhau. Cả nhóm đi tìm mẹo.' },
+  { t: 'Đoán luật cả nhóm', d: 'Quản trò giữ một luật bí mật. Cả nhóm thử và đoán đến khi tìm ra.' },
+];
+
+const GAMES = [
+  { g: 0, id: 'black-magic', t: 'Ma thuật đen', s: 'A hỏi "có phải cái này không?", B luôn nói đúng món đồ khán giả đã chọn.', p: '2 người dẫn + khán giả', time: '10 đến 20 phút', lv: 'Dễ đoán',
+    q: 'Món được hỏi ngay sau món màu đen là món đúng.',
+    prep: ['Một căn phòng có nhiều đồ vật, trong đó có vài món màu đen.', 'Một người phụ đã biết luật (gọi là B).'],
+    how: ['B ra khỏi phòng, đứng đủ xa để không nghe thấy.', 'Khán giả chọn một món đồ bất kỳ trong phòng và nói cho A (quản trò).', 'B quay lại. A lần lượt chỉ từng món đồ và hỏi: "Có phải cái này không?"', 'B trả lời "Không phải" cho tới đúng món thì nói "Phải!".', 'Lặp lại vài lượt. Ai nghĩ mình đã biết mẹo thì thay B đoán thử.'],
+    secret: ['Món được hỏi <b>ngay sau một món màu đen</b> chính là món khán giả đã chọn.', 'Trước đó A không được chỉ món màu đen nào.', 'Nếu món khán giả chọn chính là đồ màu đen, A chỉ một món đen khác trước rồi mới chỉ nó.'],
+    script: [['A', 'Cái cốc đỏ này?'], ['B', 'Không phải.'], ['A', 'Quyển sách trên bàn?'], ['B', 'Không.'], ['A', 'Cái điện thoại màu đen của Nam?'], ['B', 'Không phải. (biết món kế tiếp là đúng)'], ['A', 'Cái gối này?'], ['B', 'Phải!']],
+    tips: ['Chỉ 2 đến 5 món ngẫu nhiên trước món đen, đừng lần nào cũng giống nhau.', 'B có thể nhắm mắt, "tập trung", giả vờ cảm nhận năng lượng.', 'Khi có người đoán là "sau món đen", đổi sang biến thể để họ hoang mang.'],
+    vars: ['<b>Ma thuật đỏ</b>: món đúng đứng sau món màu đỏ.', '<b>Ma thuật bốn chân</b>: đứng sau món có bốn chân (ghế, bàn, con mèo trong tranh).', '<b>Ma thuật kim loại</b>: đứng sau món bằng kim loại.'] },
+  { g: 0, id: 'nine-squares', t: 'Ma thuật 9 ô', s: '9 món xếp thành lưới 3×3, B nói đúng món được chọn dù A chỉ lung tung.', p: '2 người dẫn + khán giả', time: '10 đến 20 phút', lv: 'Khó đoán',
+    q: 'Vị trí lần chạm đầu tiên trên món đồ cho biết ô đúng trong lưới.',
+    prep: ['9 món đồ giống nhau về kích cỡ: sách, thẻ bài, đĩa, tờ giấy.', 'Một cây que, bút hoặc chỉ dùng ngón tay.'],
+    how: ['Xếp 9 món thành lưới 3 hàng 3 cột trên bàn hoặc sàn.', 'B ra ngoài. Khán giả chọn một món và cho A biết.', 'B quay lại. A dùng que chạm vào các món, mỗi lần hỏi "Có phải cái này không?"', 'B nói đúng món được chọn.'],
+    secret: ['Chỉ <b>lần chạm đầu tiên</b> mới quan trọng.', 'Mỗi món đồ được coi như một lưới 3×3 thu nhỏ. A chạm vào <b>vị trí trên món đồ</b> trùng với vị trí món đúng trong lưới lớn: chạm góc trên bên trái của món đồ nghĩa là món góc trên bên trái, chạm chính giữa nghĩa là món ở giữa.', 'Sau lần chạm đầu, A chạm tùy ý vài món rồi chạm món đúng.'],
+    script: [['A', '(chạm vào góc dưới bên phải của quyển sách ở giữa) Quyển này?'], ['B', 'Không. (biết món đúng nằm ở góc dưới bên phải lưới)'], ['A', '(chạm quyển hàng trên) Quyển này?'], ['B', 'Không.'], ['A', '(chạm quyển góc dưới bên phải) Thế quyển này?'], ['B', 'Phải!']],
+    tips: ['Lần chạm đầu đừng rơi vào chính món đúng, nếu không mẹo quá lộ.', 'Đổi chỗ các món sau mỗi lượt để khán giả nghĩ bí mật nằm ở thứ tự.', 'Chạm nhẹ và nhanh, đừng dừng lâu ở lần đầu.'],
+    vars: ['Không cần đồ vật: vẽ lưới 9 ô trên giấy, A chạm bút vào ô theo cùng cách.'] },
+  { g: 0, id: 'number-magic', t: 'Ma thuật số', s: 'Khán giả chọn một số từ 1 đến 10. A nói một câu, B đoán đúng con số.', p: '2 người dẫn + khán giả', time: '5 đến 10 phút', lv: 'Vừa',
+    q: 'Số tiếng trong câu đầu tiên A nói sau khi B quay lại.',
+    prep: ['Một người phụ đã biết luật.', 'Chuẩn bị sẵn một câu cho mỗi số từ 1 đến 10.'],
+    how: ['B ra ngoài. Khán giả chọn một số từ 1 đến 10 và nói với A.', 'B quay lại. A nói một câu vu vơ để "truyền ý nghĩ".', 'B nhắm mắt suy nghĩ rồi nói đúng con số.'],
+    secret: ['Con số là <b>số tiếng trong câu đầu tiên</b> A nói sau khi B quay lại.', 'Với số 1, A chỉ nói một tiếng như "Mời!".'],
+    script: [['(khán giả chọn số 5)', ''], ['A', 'Bạn tập trung kỹ nhé.'], ['B', '(đếm: Bạn, tập, trung, kỹ, nhé là 5 tiếng) Số 5!']],
+    tips: ['Học thuộc câu mẫu để nói tự nhiên: "Mời!" (1), "Đoán đi!" (2), "Tập trung nhé" (3), "Bạn nghĩ kỹ nhé" (4), "Bạn tập trung kỹ nhé" (5).'],
+    vars: ['Số ngón tay A để lộ trên đùi.', 'Số lần A gõ nhẹ ngón tay lên bàn.'] },
+  { g: 0, id: 'first-letters', t: 'Ma thuật chữ cái', s: 'A trò chuyện với B vài câu, B đoán ra từ khán giả nghĩ trong đầu.', p: '2 người dẫn + khán giả', time: '10 phút', lv: 'Khó đoán',
+    q: 'Chữ cái đầu của mỗi câu A nói ghép thành từ bí mật.',
+    prep: ['Một người phụ đã biết luật và đã luyện vài lần.'],
+    how: ['B ra ngoài. Khán giả chọn một từ ngắn, ví dụ "MÈO", và nói với A.', 'B quay lại. A trò chuyện vu vơ với B vài câu.', 'B nói ra từ khán giả đã chọn.'],
+    secret: ['<b>Chữ cái đầu tiên của mỗi câu</b> A nói ghép lại thành từ bí mật.', 'Câu kết thúc luôn bắt đầu bằng "Nào" để báo hết từ (chữ này không tính).', 'Bỏ qua dấu, B tự ghép thành từ có nghĩa.'],
+    script: [['A', 'Mời bạn đoán.'], ['A', 'Em nghĩ kỹ chưa?'], ['A', 'Ồ, khó đấy.'], ['A', 'Nào, nói đi!'], ['B', '(M, E, O) Con mèo!']],
+    tips: ['Chọn từ 3 đến 4 chữ cái để A không phải nói quá nhiều.', 'Luyện trước để câu nói tự nhiên, không ngập ngừng.'],
+    vars: ['Dùng chữ cái đầu của câu hỏi để đoán tên một người trong phòng.'] },
+  { g: 0, id: 'who-touched', t: 'Ai đã chạm vào?', s: 'Khi B ra ngoài, một người chạm vào món đồ. B quay lại và chỉ đúng người đó.', p: '2 người dẫn + nhóm', time: '10 phút', lv: 'Vừa',
+    q: 'A bắt chước tư thế ngồi của người đã chạm.',
+    prep: ['Một món đồ bất kỳ, hoặc dùng luôn đầu của A.', 'Mọi người ngồi sao cho B nhìn thấy hết.'],
+    how: ['B ra khỏi phòng.', 'Một người trong nhóm chạm vào món đồ.', 'B quay lại, đặt tay lên vai từng người để "cảm nhận năng lượng".', 'B chỉ ra người đã chạm.'],
+    secret: ['A <b>bắt chước tư thế</b> của người đã chạm: cùng bắt chéo chân, cùng chống cằm, cùng để tay lên đùi.', 'B nhìn A rồi tìm người có tư thế giống hệt.'],
+    script: [['(Lan chạm vào cái cốc, Lan đang chống cằm)', ''], ['A', '(chống cằm giống Lan) Mời bạn quay lại.'], ['B', '(đi một vòng, dừng ở Lan) Là Lan!']],
+    tips: ['A ngồi tự nhiên từ đầu, chỉnh tư thế từ từ.', 'Nếu nhiều người cùng tư thế, A thêm chi tiết nhỏ như nghiêng đầu.'],
+    vars: ['A cầm điện thoại giống cách người đó cầm.'] },
+  { g: 1, id: 'picnic', t: 'Đi dã ngoại', s: 'Ai cũng muốn mang đồ đi dã ngoại, nhưng chỉ vài món được chấp nhận.', p: '3 người trở lên', time: '10 đến 30 phút', lv: 'Dễ đoán',
+    q: 'Món đồ bắt đầu bằng cùng chữ cái với tên người nói.',
+    prep: ['Không cần gì.'],
+    how: ['Quản trò mở đầu: "Tôi tên Minh, tôi đi dã ngoại và mang theo mì tôm."', 'Lần lượt từng người nói: "Tôi tên ___, tôi mang theo ___".', 'Quản trò trả lời "Được mang" hoặc "Không được mang".', 'Chơi đến khi mọi người tìm ra luật.'],
+    secret: ['Món đồ được mang khi <b>chữ cái đầu của món trùng chữ cái đầu tên người nói</b>.', 'Bỏ qua dấu; Đ coi như D.'],
+    script: [['Minh', 'Tôi mang mì tôm.'], ['Quản trò', 'Được mang.'], ['Lan', 'Tôi mang bánh mì.'], ['Quản trò', 'Không được.'], ['Lan', 'Thế tôi mang lều.'], ['Quản trò', 'Được mang!']],
+    tips: ['Chính quản trò nói thêm vài câu đúng mỗi vòng để gợi ý.', 'Khi có người hỏi "Tôi mang ___ được không?" mà không nói tên, vẫn tính theo tên người hỏi.'],
+    vars: ['Chữ cái cuối của tên.', 'Món đồ có màu giống áo người nói.'] },
+  { g: 1, id: 'picky', t: 'Người kén chọn', s: 'Tôi thích cam nhưng không thích táo. Tôi thích trăng nhưng không thích mặt trời. Vì sao?', p: '3 người trở lên', time: '10 đến 30 phút', lv: 'Khó đoán',
+    q: 'Chỉ thích thứ mà tên không có dấu thanh nào.',
+    prep: ['Không cần gì.'],
+    how: ['Quản trò nói vài câu: "Tôi thích ___ nhưng không thích ___".', 'Mọi người lần lượt hỏi: "Bạn có thích ___ không?"', 'Quản trò trả lời "Có" hoặc "Không".', 'Ai nghĩ mình đã hiểu thì tự nói một câu "Tôi thích... nhưng không thích..." để kiểm tra.'],
+    secret: ['Chỉ thích những thứ mà tên <b>không có dấu thanh nào</b> (toàn thanh ngang): cam, trăng, cơm, xe đua, con heo.', 'Có dấu sắc, huyền, hỏi, ngã, nặng là không thích: táo, mặt trời, phở, con mèo, con lợn.', 'Dấu mũ, dấu móc, dấu trăng (â, ơ, ă) và chữ đ không tính là dấu thanh.'],
+    script: [['Quản trò', 'Tôi thích cam nhưng không thích táo.'], ['Quản trò', 'Tôi thích con heo nhưng không thích con lợn.'], ['Hà', 'Bạn có thích kem không?'], ['Quản trò', 'Có!'], ['Hà', 'Còn kẹo?'], ['Quản trò', 'Không.']],
+    tips: ['Đưa cặp gần nghĩa để đánh lạc hướng: heo và lợn, trăng và sao.', 'Mọi người thường đoán theo màu, đồ ăn hay số chữ. Cứ để họ đoán nhầm một lúc.'],
+    vars: ['Chỉ thích từ có đúng <b>một tiếng</b>.', 'Chỉ thích từ có chữ "a".'] },
+  { g: 1, id: 'gate', t: 'Cổng làng bí ẩn', s: 'Mang được nón qua cổng nhưng không mang được mũ. Ông gác cổng nghĩ gì vậy?', p: '3 người trở lên', time: '10 đến 30 phút', lv: 'Tùy luật',
+    q: 'Một luật về chữ viết của tên món đồ, quản trò tự chọn.',
+    prep: ['Chọn trước một luật trong danh sách bên dưới.'],
+    how: ['Quản trò làm "ông gác cổng" và đưa vài ví dụ.', 'Mọi người lần lượt hỏi: "Tôi mang ___ qua cổng được không?"', 'Ai đoán đúng luật thì làm ông gác cổng vòng sau.'],
+    secret: ['Luật nằm ở <b>chữ viết của tên</b>, không phải ở món đồ. Chọn một trong các luật:', 'Đúng hai tiếng: bánh mì, xe đạp qua được; kem, nồi cơm điện thì không.', 'Có chữ "o" (kể cả ô, ơ): nón, ô tô qua được; kem, bánh mì thì không.', 'Chữ đầu và chữ cuối giống nhau: tết, nón qua được; kem, ghế thì không.', 'Không có chữ "a": ghế, kem qua được; bàn, xe đạp thì không.', 'Tiếng cuối mang dấu sắc: quả mít, ghế qua được; bàn, xe đạp thì không.'],
+    script: [['Quản trò', 'Nón qua được, mũ thì không. (luật: có chữ "o")'], ['Tuấn', 'Tôi mang ô tô được không?'], ['Quản trò', 'Được.'], ['Tuấn', 'Thế xe máy?'], ['Quản trò', 'Không.']],
+    tips: ['Ví dụ cùng loại đánh lạc hướng rất tốt: nón và mũ.', 'Khi có người gần đoán ra, bảo họ thử một món "chắc chắn sai" để kiểm tra.'],
+    vars: ['Tự đặt luật mới, miễn nói được trong một câu.'] },
+  { g: 1, id: 'moon', t: 'Lên mặt trăng', s: '"Tôi lên mặt trăng và mang theo cái thìa." Có người được đi, có người không.', p: '3 người trở lên', time: '10 đến 20 phút', lv: 'Khó đoán',
+    q: 'Ai mở đầu câu bằng tiếng "Ừm" thì được đi.',
+    prep: ['Không cần gì.'],
+    how: ['Quản trò nói: "Ừm, tôi lên mặt trăng và mang theo một cái thìa."', 'Lần lượt từng người nói: "Tôi lên mặt trăng và mang theo ___".', 'Quản trò bảo người đó được đi hay không.'],
+    secret: ['Món đồ không quan trọng. Người nói được đi khi <b>bắt đầu câu bằng tiếng "Ừm"</b>.', 'Quản trò nói "Ừm" thật nhẹ, như tiếng ngập ngừng bình thường.'],
+    script: [['Quản trò', 'Ừm, tôi lên mặt trăng và mang theo cái thìa. Tôi được đi.'], ['Vy', 'Tôi lên mặt trăng và mang theo cái nĩa.'], ['Quản trò', 'Không được đi.'], ['Khoa', 'Ừm... tôi mang con voi.'], ['Quản trò', 'Được đi!']],
+    tips: ['Thỉnh thoảng nói món đồ kỳ quặc để mọi người dồn chú ý vào món đồ.'],
+    vars: ['Được đi khi hắng giọng trước.', 'Được đi khi mở đầu bằng "Được rồi".'] },
+  { g: 1, id: 'scissors', t: 'Kéo chéo hay không chéo', s: 'Chuyền cây kéo và nói "chéo" hoặc "không chéo". Đố bạn biết vì sao.', p: '3 người trở lên', time: '10 đến 20 phút', lv: 'Vừa',
+    q: '"Chéo" khi người đưa kéo đang bắt chéo chân.',
+    prep: ['Một cây kéo (hoặc bút, đũa).', 'Mọi người ngồi thành vòng tròn.'],
+    how: ['Mọi người chuyền cây kéo cho nhau.', 'Khi đưa, mỗi người nói: "Tôi đưa kéo chéo" hoặc "Tôi đưa kéo không chéo".', 'Quản trò xác nhận người đó nói đúng hay sai.'],
+    secret: ['Không liên quan tới cây kéo! "Chéo" nghĩa là <b>người đưa kéo đang ngồi bắt chéo chân</b>.', 'Người biết luật cố tình mở hoặc khép kéo thật rõ để đánh lạc hướng.'],
+    script: [['Quản trò', '(bắt chéo chân, đưa kéo đang khép) Tôi đưa kéo chéo.'], ['Mai', '(không bắt chéo chân, mở kéo) Tôi đưa kéo chéo.'], ['Quản trò', 'Sai rồi!']],
+    tips: ['Bắt chéo chân thật tự nhiên, đừng đổi tư thế ngay trước khi đưa.'],
+    vars: ['Bắt chéo tay thay vì chân.'] },
+  { g: 1, id: 'johnny', t: 'Johnny ơi', s: 'Đọc "Johnny, Johnny... ối!" trên các ngón tay. Bạn làm lại có đúng không?', p: '2 người trở lên', time: '5 đến 15 phút', lv: 'Khó đoán',
+    q: 'Động tác cuối cùng (khoanh tay) mới là điều quan trọng.',
+    prep: ['Không cần gì.'],
+    how: ['Quản trò xòe một bàn tay, dùng ngón trỏ tay kia chạm từng đầu ngón và nói "Johnny" ở mỗi ngón.', 'Tới khe giữa ngón trỏ và ngón cái, trượt xuống và nói "Ối!", rồi đi ngược lại.', 'Cuối cùng quản trò khoanh tay và hỏi: "Bạn làm lại được không?"', 'Người làm lại sẽ bị bảo là sai, dù phần ngón tay giống hệt.'],
+    secret: ['Phần ngón tay chỉ để đánh lạc hướng. Điều quan trọng là <b>khoanh tay sau khi làm xong</b>.'],
+    script: [['Quản trò', 'Johnny, Johnny, Johnny, Johnny, ối! Johnny, Johnny, Johnny, Johnny. (khoanh tay) Đến bạn.'], ['Nam', '(làm y hệt nhưng không khoanh tay)'], ['Quản trò', 'Sai rồi!']],
+    tips: ['Diễn phần "Johnny" càng cầu kỳ, khán giả càng tập trung nhầm chỗ.'],
+    vars: ['Đổi động tác cuối: gõ bàn, gãi tai, chạm mũi.'] },
+  { g: 1, id: 'sticks', t: 'Que diêm', s: 'Quản trò xếp que thành hình rồi hỏi: "Đây là số mấy?".', p: '2 người trở lên', time: '10 phút', lv: 'Khó đoán',
+    q: 'Số ngón tay quản trò để duỗi trên bàn.',
+    prep: ['5 đến 10 que diêm, bút hoặc đũa.'],
+    how: ['Quản trò xếp vài que thành một hình bất kỳ trên bàn.', 'Quản trò hỏi: "Đây là số mấy?" rồi tự công bố đáp án.', 'Làm vài lần, sau đó để mọi người thử đoán.'],
+    secret: ['Đáp án là <b>số ngón tay quản trò để duỗi trên bàn</b> sau khi xếp xong, không phải số que hay hình dạng.'],
+    script: [['Quản trò', '(xếp 3 que thành tam giác, để 2 ngón tay duỗi trên bàn) Đây là số 2.'], ['Quản trò', '(xếp 5 que lung tung, để duỗi 4 ngón) Còn đây là số 4.']],
+    tips: ['Xếp hình thật cầu kỳ để mọi người đi tìm quy luật hình học.'],
+    vars: ['Số ngón tay đặt trên đùi.'] },
+  { g: 1, id: 'petals', t: 'Cánh hoa quanh nhụy', s: 'Gieo 5 viên xúc xắc và hỏi: có bao nhiêu cánh hoa?', p: '2 người trở lên', time: '10 đến 30 phút', lv: 'Khó đoán',
+    q: 'Mặt 3 là 2 cánh, mặt 5 là 4 cánh, các mặt khác 0.',
+    prep: ['5 viên xúc xắc.'],
+    how: ['Quản trò gieo 5 viên xúc xắc và nói số cánh hoa.', 'Gieo tiếp nhiều lần, mọi người thử đoán trước khi quản trò nói.', 'Gợi ý duy nhất: "Tên của trò chơi chính là luật chơi."'],
+    secret: ['"Nhụy hoa" là chấm ở giữa mặt xúc xắc. Chỉ các mặt có chấm giữa là bông hoa: 1, 3, 5.', '"Cánh hoa" là các chấm <b>xung quanh chấm giữa</b>: mặt 3 có 2 cánh, mặt 5 có 4 cánh, mặt 1 có 0 cánh.', 'Cộng tất cả lại là ra đáp án. Đáp án luôn là số chẵn.'],
+    script: [['(gieo ra 3, 5, 2, 6, 1)', ''], ['Quản trò', 'Có 6 cánh hoa. (3 là 2 cánh, 5 là 4 cánh)']],
+    tips: ['Đừng giải thích. Chỉ nhắc lại "tên trò chơi là luật chơi".'],
+    vars: ['Ai giải được thì được quyền gieo và trả lời thay quản trò.'] },
+  { g: 1, id: 'three-numbers', t: 'Ba con số', s: '"2, 4, 6" hợp luật. Người chơi đưa ra bộ ba số khác để tìm luật.', p: '2 người trở lên', time: '10 phút', lv: 'Vừa',
+    q: 'Ba số tăng dần.',
+    prep: ['Giấy bút để ghi các bộ số đã thử.'],
+    how: ['Quản trò nói: "2, 4, 6 hợp luật".', 'Người chơi đưa bộ ba số bất kỳ, quản trò chỉ nói "Có" hoặc "Không".', 'Khi chắc chắn, người chơi nói luật. Đoán sai là mất lượt.'],
+    secret: ['Luật chỉ là <b>ba số tăng dần</b>. 1, 2, 3 có; 5, 50, 500 có; 6, 4, 2 không.', 'Mọi người thường đoán "cộng thêm 2" và chỉ thử những bộ khớp với giả thuyết của mình.', 'Đây là thí nghiệm tâm lý nổi tiếng của Peter Wason (1960) về thiên kiến xác nhận.'],
+    script: [['Linh', '8, 10, 12?'], ['Quản trò', 'Có.'], ['Linh', 'Luật là cộng thêm 2!'], ['Quản trò', 'Sai. Thử bộ khác đi.'], ['Linh', '1, 7, 100?'], ['Quản trò', 'Có.']],
+    tips: ['Khuyến khích mọi người thử cả những bộ số họ nghĩ là sẽ sai.'],
+    vars: ['Số giữa lớn nhất.', 'Tổng ba số là số chẵn.'] },
+  { g: 1, id: 'detective', t: 'Thám tử quy luật', s: 'Dãy đồ vật nào hợp luật, dãy nào không? Mỗi vòng một luật mới.', p: '2 người trở lên', time: '15 đến 30 phút', lv: 'Tùy luật',
+    q: 'Một luật về dãy hình, màu, thứ tự do quản trò chọn.',
+    prep: ['Đồ vật nhiều màu và nhiều loại: thẻ bài, nắp chai, kẹo, hình cắt từ giấy.'],
+    how: ['Quản trò xếp một dãy hợp luật và một dãy không hợp luật làm mẫu.', 'Người chơi lần lượt xếp một dãy mới và hỏi: "Dãy này có hợp luật không?"', 'Quản trò chỉ trả lời "Có" hoặc "Không".', 'Ai đoán đúng luật trước thì làm quản trò vòng sau.'],
+    secret: ['Chọn một luật ngắn gọn, ví dụ:', 'Có ít nhất một món tròn.', 'Không có món màu vàng.', 'Món đầu và món cuối cùng màu.', 'Có một món đỏ đứng ngay trước một món xanh.', 'Không có hai món cạnh nhau cùng loại.', 'Có <b>đúng hai màu</b>.'],
+    script: [['Quản trò', 'Đỏ, xanh, vàng, đỏ: hợp luật. Xanh, vàng, vàng, đỏ: không. (luật: đầu và cuối cùng màu)'], ['Phong', 'Vàng, vàng, vàng?'], ['Quản trò', 'Có.']],
+    tips: ['Luật phải nói được trong một câu. Tránh luật đếm phức tạp.'],
+    vars: ['Chơi theo đội, đội nào đoán ra trước thắng.'] },
+  { g: 1, id: 'dream', t: 'Giấc mơ', s: 'Một người phải đoán lại giấc mơ của mình bằng câu hỏi Có/Không.', p: '4 người trở lên', time: '15 đến 20 phút', lv: 'Bất ngờ',
+    q: 'Câu hỏi kết thúc bằng nguyên âm thì trả lời "Có".',
+    prep: ['Dặn trước cả nhóm (trừ người đoán) về luật trả lời.'],
+    how: ['Người đoán ra khỏi phòng. Cả nhóm "kể lại" giấc mơ mà người đó đã mơ tối qua.', 'Người đoán quay lại và hỏi các câu Có/Không, ví dụ: "Trong mơ tôi đi biển à?"', 'Cả nhóm trả lời đồng thanh, người đoán dần kể lại cả câu chuyện.', 'Cuối cùng tiết lộ: chẳng có giấc mơ nào cả!'],
+    secret: ['Nhóm không nghĩ giấc mơ nào. Trả lời theo luật: câu hỏi <b>kết thúc bằng nguyên âm</b> (a, e, i, o, u, y, kể cả có dấu) thì "Có", còn lại thì "Không".', 'Câu chuyện hoàn toàn do người đoán tự ghép, thường rất buồn cười.'],
+    script: [['Người đoán', 'Trong mơ tôi đi biển à?'], ['Cả nhóm', 'Có!'], ['Người đoán', 'Tôi bị lạc đường không?'], ['Cả nhóm', 'Không.'], ['Người đoán', 'Có con mèo nào ở đó?'], ['Cả nhóm', 'Có!']],
+    tips: ['Tập trước để cả nhóm trả lời đồng thanh và nhanh.', 'Kết thúc khi người đoán kể được một câu chuyện hoàn chỉnh.'],
+    vars: ['Trả lời "Có" khi câu hỏi có số tiếng chẵn.'] },
+  { g: 1, id: 'psychiatrist', t: 'Bác sĩ tâm lý', s: 'Bác sĩ hỏi chuyện từng người và nhận ra cả nhóm có "căn bệnh" lạ.', p: '5 người trở lên', time: '15 đến 30 phút', lv: 'Vừa',
+    q: 'Mỗi người trả lời như thể mình là người ngồi bên phải.',
+    prep: ['Mọi người ngồi thành vòng tròn.'],
+    how: ['Một người làm "bác sĩ" và ra khỏi phòng.', 'Cả nhóm thống nhất một "căn bệnh" chung.', 'Bác sĩ quay lại, hỏi bất kỳ ai câu hỏi về bản thân họ.', 'Khi có người trả lời sai luật, ai phát hiện thì hô "Bác sĩ ơi!" và cả nhóm đổi chỗ ngồi.', 'Bác sĩ đoán ra căn bệnh thì thắng.'],
+    secret: ['Căn bệnh phổ biến nhất: mỗi người <b>trả lời như thể mình là người ngồi bên phải</b>.', 'Khi đổi chỗ, "danh tính" của mọi người cũng đổi theo, khiến bác sĩ càng rối.'],
+    script: [['Bác sĩ', 'Hùng, bạn mặc áo màu gì?'], ['Hùng', 'Màu trắng. (người bên phải Hùng mặc áo trắng)'], ['Bác sĩ', 'Ủa, áo bạn màu xanh mà?']],
+    tips: ['Gợi ý bác sĩ hỏi những câu có đáp án nhìn thấy được: màu áo, kiểu tóc.'],
+    vars: ['Ai cũng nói dối.', 'Trả lời như người ngồi đối diện.'] },
+];
+
+const $ = s => document.querySelector(s);
+$('#stage').innerHTML = STAGE;
+$('#toc').innerHTML = GROUPS.map((gr, n) => `<div><h3>${gr.t}</h3><p style="color:var(--mute);font-size:15px">${gr.d}</p><ul>${GAMES.filter(x => x.g === n).map(x => `<li><a href="#${x.id}">${x.t}<span>${x.p}</span></a></li>`).join('')}</ul></div>`).join('');
+$('#quick').innerHTML = GAMES.map(x => `<tr><td><a href="#${x.id}">${x.t}</a></td><td>${x.q}</td></tr>`).join('');
+const list = a => a.map(x => `<li>${x}</li>`).join('');
+$('#chapters').innerHTML = GAMES.map(x => `
+<section class="band chapter" id="${x.id}" style="padding-top:0"><article class="page">
+  <h2>${x.t}</h2>
+  <p class="lead">${x.s}</p>
+  <div class="meta"><span>${GROUPS[x.g].t}</span><span>${x.p}</span><span>${x.time}</span><span>${x.lv}</span></div>
+  <div class="grid2">
     <div>
-      <h1>Ma thuật đen và những trò "đọc ý nghĩ"</h1>
-      <p>Hai người thông đồng, cả nhóm ngơ ngác. GameBook gom những trò đoán ý kinh điển cho buổi tụ tập: luật chơi cho mọi người, bí mật cho người dẫn, và bản chơi thử để bạn tự phá mẹo.</p>
-      <div class="row"><a class="btn" href="#black-magic">Chơi Ma thuật đen</a><a class="btn ghost" href="#home-list">Xem tất cả ${GAMES.length} trò</a></div>
+      <h3>Chuẩn bị</h3><ul>${list(x.prep)}</ul>
+      <h3>Cách chơi</h3><ol>${list(x.how)}</ol>
     </div>
-    ${STAGE}
-  </div></section>
-  <section class="band games" id="home-list"><div class="wrap">
-    <h2>Tất cả trò chơi</h2>
-    <div class="grid">${GAMES.map(g => `<a class="card" href="#${g.id}"><h3>${g.t}</h3><p>${g.s}</p><div class="tags"><span class="tag">${g.p}</span>${g.play ? '<span class="tag play">Có bản chơi thử</span>' : ''}</div></a>`).join('')}</div>
-  </div></section>`;
-}
-function game(g) {
-  document.title = g.t + ' · GameBook';
-  app.innerHTML = `
-  <section class="band game"><div class="wrap">
     <div>
-      <a class="back" href="#home-list">← Tất cả trò chơi</a>
-      <h1>${g.t}</h1>
-      <p class="lead">${g.s}</p>
-      <p><span class="tag">${g.p}</span></p>
-      <h3>Cách chơi</h3>
-      <ol>${g.how.map(x => `<li>${x}</li>`).join('')}</ol>
-      <details><summary>Bí mật, chỉ người dẫn được xem</summary><ul>${g.secret.map(x => `<li>${x}</li>`).join('')}</ul>
-        <h3>Mẹo cho người dẫn</h3><ul>${g.tips.map(x => `<li>${x}</li>`).join('')}</ul></details>
+      <div class="secret"><h3>Luật bí mật</h3><ul>${list(x.secret)}</ul></div>
+      <h3>Kịch bản mẫu</h3>
+      <div class="script">${x.script.map(([w, l]) => `<p><b>${w}</b>${l ? ': ' + l : ''}</p>`).join('')}</div>
+      <h3>Mẹo cho quản trò</h3><ul>${list(x.tips)}</ul>
+      <h3>Biến thể</h3><ul>${list(x.vars)}</ul>
     </div>
-    <div class="panel" id="play">${g.game ? '' : `<h3>Chơi ngoài đời thôi</h3><p class="muted">Trò này cần người thật và cử chỉ thật nên không có bản chơi thử. Rủ bạn bè, đọc phần bí mật cùng người phụ, rồi bắt đầu!</p><p class="muted">Muốn tự phá mẹo trên máy? Thử một trong các trò sau:</p><div class="row">${GAMES.filter(x => x.game).slice(0, 3).map(x => `<a class="btn ghost" href="#${x.id}">${x.t}</a>`).join('')}</div>`}</div>
-  </div></section>
-  <section class="band games"><div class="wrap">
-    <h2>Trò khác</h2>
-    <div class="grid">${GAMES.filter(x => x !== g).map(x => `<a class="card" href="#${x.id}"><h3>${x.t}</h3><p>${x.s}</p></a>`).join('')}</div>
-  </div></section>`;
-  if (g.game) g.game($('#play'));
-  window.scrollTo(0, 0);
-}
-function route() {
-  const id = location.hash.slice(1);
-  const g = GAMES.find(x => x.id === id);
-  if (g) return game(g);
-  home();
-  if (id === 'home-list') $('#home-list').scrollIntoView();
-}
-window.addEventListener('hashchange', route);
-route();
+  </div>
+  <a class="top" href="#muc-luc">↑ Về mục lục</a>
+</article></section>`).join('');
 }
 </script>
 </body>
