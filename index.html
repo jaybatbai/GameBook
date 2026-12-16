@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sổ tay quản trò</title>
-<meta name="claude:search" content="Sổ luật dành cho quản trò gồm 17 trò chơi đoán luật và ảo thuật thông đồng cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Giấc mơ, Bác sĩ tâm lý. Mỗi trò có đồ chuẩn bị, cách chơi, luật bí mật, kịch bản mẫu, mẹo và biến thể, kèm bảng tra nhanh. Trang giấy trắng trên nền rèm nhung đỏ. Còn gọi là rulebook, trò chơi tiệc, parlour games.">
+<meta name="claude:search" content="Sổ luật dành cho quản trò gồm 21 trò chơi đoán luật và ảo thuật thông đồng cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Giấc mơ, Bác sĩ tâm lý. Mỗi trò có đồ chuẩn bị, cách chơi, luật bí mật, kịch bản mẫu, mẹo và biến thể, kèm bảng tra nhanh. Trang giấy trắng trên nền rèm nhung đỏ. Còn gọi là rulebook, trò chơi tiệc, parlour games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
@@ -190,6 +190,22 @@ const GAMES = [
     script: [['(Lan chạm vào cái cốc, Lan đang chống cằm)', ''], ['A', '(chống cằm giống Lan) Mời bạn quay lại.'], ['B', '(đi một vòng, dừng ở Lan) Là Lan!']],
     tips: ['A ngồi tự nhiên từ đầu, chỉnh tư thế từ từ.', 'Nếu nhiều người cùng tư thế, A thêm chi tiết nhỏ như nghiêng đầu.'],
     vars: ['A cầm điện thoại giống cách người đó cầm.'] },
+  { g: 0, id: 'telepathy', t: 'Thần giao cách cảm', s: 'B đặt ngón tay lên thái dương A và "đọc" được con số khán giả vừa chọn.', p: '2 người dẫn + khán giả', time: '5 đến 10 phút', lv: 'Khó đoán',
+    q: 'A nghiến răng nhẹ đúng số lần, B cảm nhận qua thái dương.',
+    prep: ['Một người phụ đã biết luật.'],
+    how: ['B ra ngoài. Khán giả chọn một số từ 1 đến 10 và nói với A.', 'B quay lại, đặt hai đầu ngón tay lên hai bên thái dương của A, nhắm mắt "đọc ý nghĩ".', 'B nói ra con số.'],
+    secret: ['Khi nghiến răng, cơ ở thái dương phồng lên. A <b>nghiến răng nhẹ đúng bằng con số</b>, B đếm qua đầu ngón tay.', 'Miệng A khép kín nên khán giả không nhìn thấy gì.'],
+    script: [['(khán giả chọn số 4)', ''], ['B', '(đặt tay lên thái dương A) Hãy nghĩ thật mạnh về con số...'], ['A', '(nghiến răng 4 lần, cách nhau đều)'], ['B', 'Số 4!']],
+    tips: ['Thử trước với nhau để B cảm nhận rõ.', 'Nghiến chậm và đều, mỗi lần khoảng một giây.', 'Mời khán giả cũng đặt tay lên thái dương A thử, họ thường không nhận ra.'],
+    vars: ['Đoán chữ cái: số lần nghiến là thứ tự chữ cái trong bảng chữ cái.'] },
+  { g: 0, id: 'question-magic', t: 'Ma thuật câu hỏi', s: 'Giống Ma thuật đen nhưng không có màu nào cả. B vẫn đoán đúng món đồ.', p: '2 người dẫn + khán giả', time: '10 phút', lv: 'Khó đoán',
+    q: 'Món đúng được hỏi ngay sau câu hỏi có chữ "còn".',
+    prep: ['Một người phụ đã biết luật.', 'Vài món đồ trong phòng.'],
+    how: ['B ra ngoài. Khán giả chọn một món và nói với A.', 'B quay lại. A chỉ từng món và hỏi.', 'B nói đúng món được chọn.'],
+    secret: ['A đặt câu hỏi bình thường: "Có phải cái này không?", "Cái này à?"', 'Khi A hỏi một câu <b>có chữ "còn"</b> ("Còn cái này thì sao?"), B biết <b>món kế tiếp</b> là món đúng.'],
+    script: [['A', 'Có phải cái quạt không?'], ['B', 'Không.'], ['A', 'Còn cái ghế này thì sao?'], ['B', 'Không. (món tiếp theo là đúng)'], ['A', 'Cái chậu cây?'], ['B', 'Phải!']],
+    tips: ['Chơi sau Ma thuật đen: ai đã biết mẹo màu đen sẽ đi tìm màu và bị lạc hướng.'],
+    vars: ['Dùng chữ khác làm tín hiệu: "thế", "vậy".', 'Món đúng là món được hỏi bằng câu ngắn nhất.'] },
   { g: 1, id: 'picnic', t: 'Đi dã ngoại', s: 'Ai cũng muốn mang đồ đi dã ngoại, nhưng chỉ vài món được chấp nhận.', p: '3 người trở lên', time: '10 đến 30 phút', lv: 'Dễ đoán',
     q: 'Món đồ bắt đầu bằng cùng chữ cái với tên người nói.',
     prep: ['Không cần gì.'],
@@ -286,6 +302,22 @@ const GAMES = [
     script: [['Bác sĩ', 'Hùng, bạn mặc áo màu gì?'], ['Hùng', 'Màu trắng. (người bên phải Hùng mặc áo trắng)'], ['Bác sĩ', 'Ủa, áo bạn màu xanh mà?']],
     tips: ['Gợi ý bác sĩ hỏi những câu có đáp án nhìn thấy được: màu áo, kiểu tóc.'],
     vars: ['Ai cũng nói dối.', 'Trả lời như người ngồi đối diện.'] },
+  { g: 1, id: 'holes', t: 'Lỗ trong con số', s: '8809 là 6, 1111 là 0, 2172 là 0, 6666 là 4. Còn 7662 là mấy?', p: '2 người trở lên', time: '10 đến 20 phút', lv: 'Vừa',
+    q: 'Đếm số vòng tròn khép kín trong các chữ số.',
+    prep: ['Giấy bút hoặc bảng để viết số.'],
+    how: ['Quản trò viết vài con số kèm đáp án.', 'Quản trò viết một số mới và hỏi đáp án.', 'Ai trả lời đúng 3 lần liên tiếp là đã giải được.'],
+    secret: ['Đếm các <b>vòng khép kín</b> trong hình dạng chữ số: 0, 6, 9 có 1 vòng; 8 có 2 vòng; 4 viết kiểu khép thì 1 vòng; các số còn lại 0 vòng.', '8809 là 2 + 2 + 1 + 1 = 6. 7662 là 0 + 1 + 1 + 0 = 2.'],
+    script: [['Quản trò', '(viết) 8809 = 6, 1111 = 0, 6666 = 4.'], ['Quản trò', 'Vậy 7662 bằng mấy?'], ['Sơn', '21?'], ['Quản trò', 'Không. Đáp án là 2.']],
+    tips: ['Viết số tay, nét to, để vòng tròn trông thật rõ.', 'Mọi người thường cộng, nhân các chữ số. Cứ để họ tính toán một lúc.'],
+    vars: ['Đếm lỗ trong chữ cái của tên người: A, D, O, P, Q, R có 1 lỗ; B có 2.'] },
+  { g: 1, id: 'secret-club', t: 'Câu lạc bộ bí mật', s: 'Quản trò kết nạp người vào câu lạc bộ theo một điều kiện bí mật.', p: '5 người trở lên', time: '10 đến 20 phút', lv: 'Tùy luật',
+    q: 'Điều kiện là một đặc điểm nhìn thấy được, quản trò tự chọn.',
+    prep: ['Chọn trước một điều kiện có ở khoảng một nửa số người.'],
+    how: ['Quản trò tuyên bố: "Tôi đang lập một câu lạc bộ bí mật."', 'Quản trò lần lượt gọi tên và nói người đó "được vào" hay "không được vào", người được vào đứng sang một bên.', 'Mọi người đoán điều kiện. Ai đoán đúng thì thắng.'],
+    secret: ['Chọn một điều kiện <b>nhìn thấy được</b> nhưng ít ai để ý, ví dụ:', 'Đang đi tất (vớ).', 'Có mang thứ gì màu đen.', 'Tóc chạm tới vai.', 'Đang ngồi bắt chéo chân lúc được gọi tên.', 'Trên áo có chữ.'],
+    script: [['Quản trò', 'Thảo, bạn được vào. Đức, chưa được. Vân, được vào. (luật: đang đi tất)']],
+    tips: ['Luật dựa vào tư thế (bắt chéo chân, khoanh tay) khiến người chơi có thể "được vào" nếu đổi tư thế, rất vui.'],
+    vars: ['Chia hai đội, mỗi đội tự đặt luật cho đội kia đoán.'] },
 ];
 
 const $ = s => document.querySelector(s);
