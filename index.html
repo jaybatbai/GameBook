@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameBook ma thuật</title>
-<meta name="claude:search" content="Tuyển tập trò chơi đoán ý kiểu ảo thuật cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Kéo chéo và Cánh hoa quanh nhụy. Mỗi trò có luật chơi, bí mật ẩn cho người dẫn và một bản chơi thử để tự đoán ra mẹo. Giao diện sân khấu rèm nhung đỏ với đồ vật minh họa. Còn gọi là trò chơi tiệc, parlour games, mind-reading tricks.">
+<meta name="claude:search" content="Tuyển tập trò chơi đoán ý kiểu ảo thuật cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Ba con số, Kéo chéo và Cánh hoa quanh nhụy. Mỗi trò có luật chơi, bí mật ẩn cho người dẫn và một bản chơi thử để tự đoán ra mẹo. Giao diện sân khấu rèm nhung đỏ với đồ vật minh họa. Còn gọi là trò chơi tiệc, parlour games, mind-reading tricks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
@@ -298,6 +298,34 @@ function scissorsGame(el) {
   deal();
 }
 
+
+/* ---------- Trò "phán xét" chung: nhập, người dẫn trả lời có/không ---------- */
+function judgeGame(el, o) {
+  el.innerHTML = `
+    <h3>${o.title}</h3>
+    <p class="muted">${o.intro}</p>
+    <ul class="log">${o.examples.map(x => `<li>${x}</li>`).join('')}</ul>
+    <form id="jg-f">
+      <div class="two" style="grid-template-columns:repeat(${o.fields.length},minmax(0,1fr))">${o.fields.map((f, i) => `<div><label for="jg-${i}">${f.l}</label><input id="jg-${i}" autocomplete="off" ${f.a || ''} placeholder="${f.p}"></div>`).join('')}</div>
+      <div class="row" style="margin-top:12px"><button class="btn">${o.btn}</button></div>
+    </form>
+    <p class="fb" id="jg-fb"></p>
+    <ul class="log" id="jg-log"></ul>`;
+  const ins = o.fields.map((f, i) => el.querySelector('#jg-' + i)), fb = el.querySelector('#jg-fb');
+  el.querySelector('#jg-f').onsubmit = e => {
+    e.preventDefault();
+    const v = ins.map(x => x.value.trim());
+    if (v.some(x => x === '')) { fb.className = 'fb no'; fb.textContent = 'Điền đủ các ô nhé.'; return; }
+    const r = o.check(v);
+    if (r === null) { fb.className = 'fb no'; fb.textContent = o.invalid; return; }
+    fb.className = 'fb ' + (r ? 'ok' : 'no');
+    fb.textContent = o.say(v, r);
+    el.querySelector('#jg-log').insertAdjacentHTML('afterbegin', `<li>${esc(o.show(v))}: ${r ? 'Có' : 'Không'}</li>`);
+    ins.forEach(x => x.value = ''); ins[0].focus();
+  };
+}
+const toned = w => /[̣̀́̃̉]/.test(w.normalize('NFD'));
+
 /* ---------- Danh sách trò chơi ---------- */
 const GAMES = [
   { id: 'black-magic', t: 'Ma thuật đen', s: 'A hỏi "có phải cái này không?", B luôn đoán đúng món đồ khán giả đã chọn.', p: '2 người dẫn + khán giả', play: 1,
@@ -325,6 +353,28 @@ const GAMES = [
     secret: ['"Nhụy hoa" là chấm ở giữa mặt xúc xắc. Chỉ những mặt có chấm giữa mới là "bông hoa": 1, 3 và 5.', '"Cánh hoa" là các chấm <b>xung quanh</b> chấm giữa. Mặt 3 có 2 cánh, mặt 5 có 4 cánh, mặt 1 có 0 cánh.', 'Cộng tất cả lại là ra đáp án.'],
     tips: ['Đừng giải thích. Chỉ nhắc lại câu "tên trò chơi là luật chơi".', 'Có người mất cả buổi mới đoán ra, đó là phần thú vị.'],
     game: petalsGame },
+
+  { id: 'picky', t: 'Người kén chọn', s: 'Tôi thích cam nhưng không thích táo. Tôi thích trăng nhưng không thích mặt trời. Vì sao?', p: '3 người trở lên', play: 1,
+    how: ['Người dẫn nói các câu kiểu: "Tôi thích ___ nhưng không thích ___".', 'Mọi người lần lượt hỏi: "Bạn có thích ___ không?"', 'Người dẫn trả lời "Có" hoặc "Không" theo luật bí mật.', 'Ai nghĩ mình đã hiểu thì tự nói một câu "Tôi thích... nhưng không thích..." để người dẫn kiểm tra.'],
+    secret: ['Người kén chọn chỉ thích những thứ mà tên <b>không có dấu thanh</b> nào (toàn thanh ngang): cam, trăng, cơm, xe đua, con heo.', 'Có dấu sắc, huyền, hỏi, ngã, nặng là không thích: táo, mặt trời, phở, con mèo.', 'Dấu mũ, dấu móc, dấu trăng (â, ơ, ă) và chữ đ không tính là dấu thanh.'],
+    tips: ['Đưa các cặp gần nghĩa để đánh lạc hướng: thích "trăng" mà không thích "sao", thích "heo" mà không thích "lợn".', 'Mọi người thường đoán theo màu sắc, đồ ăn hay số chữ. Cứ để họ đoán nhầm một lúc.', 'Biến thể: chỉ thích từ có đúng <b>một tiếng</b>, hoặc từ có chữ "a".'],
+    game: el => judgeGame(el, { title: 'Thử sức: bạn có thích cái này không?', intro: 'Nhập một thứ bất kỳ, người kén chọn sẽ nói có thích hay không. Tìm ra luật!', btn: 'Hỏi thử',
+      examples: ['Thích <b>cam</b>, không thích <b>táo</b>.', 'Thích <b>trăng</b>, không thích <b>mặt trời</b>.', 'Thích <b>con heo</b>, không thích <b>con lợn</b>.'],
+      fields: [{ l: 'Bạn có thích...', p: 'Ví dụ: kem' }], check: v => !toned(v[0]), invalid: '',
+      say: (v, r) => r ? `"Có, tôi thích ${v[0]}!"` : `"Không, tôi không thích ${v[0]}."`, show: v => v[0] }) },
+  { id: 'three-numbers', t: 'Ba con số', s: '"2, 4, 6" hợp luật. Bạn đưa ra bộ ba số khác để tìm luật của người dẫn.', p: '2 người trở lên', play: 1,
+    how: ['Người dẫn nghĩ một luật cho bộ ba số và cho ví dụ: "2, 4, 6 hợp luật".', 'Người chơi đưa ra bộ ba số bất kỳ, người dẫn chỉ nói "Có" hoặc "Không".', 'Khi chắc chắn, người chơi nói luật. Đoán sai một lần là mất lượt.'],
+    secret: ['Luật chỉ đơn giản là: <b>ba số tăng dần</b>. 1, 2, 3 có; 5, 50, 500 có; 6, 4, 2 không.', 'Hầu hết mọi người đoán "cộng thêm 2" hoặc "số chẵn" và chỉ thử những bộ số khớp với giả thuyết của mình, nên mãi không phát hiện ra luật thật đơn giản hơn.', 'Đây là thí nghiệm tâm lý nổi tiếng của Peter Wason (1960) về thiên kiến xác nhận.'],
+    tips: ['Khuyến khích mọi người thử cả những bộ số mà họ <b>nghĩ là sẽ sai</b>: đó mới là cách tìm ra luật.', 'Người dẫn có thể tự đặt luật khác như "số giữa lớn nhất".'],
+    game: el => judgeGame(el, { title: 'Thử sức: bộ ba số này có hợp luật?', intro: 'Ví dụ hợp luật: 2, 4, 6. Nhập ba số bất kỳ để kiểm tra giả thuyết của bạn.', btn: 'Kiểm tra',
+      examples: ['<b>2, 4, 6</b>: Có'],
+      fields: [{ l: 'Số thứ nhất', p: '2', a: 'inputmode="decimal"' }, { l: 'Số thứ hai', p: '4', a: 'inputmode="decimal"' }, { l: 'Số thứ ba', p: '6', a: 'inputmode="decimal"' }],
+      check: v => { const n = v.map(Number); return n.some(isNaN) ? null : n[0] < n[1] && n[1] < n[2]; }, invalid: 'Chỉ nhập số thôi nhé.',
+      say: (v, r) => r ? `${v.join(', ')}: hợp luật.` : `${v.join(', ')}: không hợp luật.`, show: v => v.join(', ') }) },
+  { id: 'number-magic', t: 'Ma thuật số', s: 'Khán giả chọn một số từ 1 đến 10. A nói một câu, B đoán đúng con số.', p: '2 người dẫn + khán giả',
+    how: ['B ra ngoài. Khán giả chọn một số từ 1 đến 10 và nói với A.', 'B quay lại. A nói một câu vu vơ để "truyền ý nghĩ", ví dụ: "Tập trung nhé."', 'B nhắm mắt suy nghĩ rồi nói đúng con số.'],
+    secret: ['Con số chính là <b>số tiếng trong câu đầu tiên</b> A nói sau khi B quay lại. "Tập trung nhé" có 3 tiếng nên số là 3.', 'Với số 1, A chỉ nói một tiếng như "Đây!" hay "Mời!".'],
+    tips: ['A nên chuẩn bị sẵn câu cho từng số để nói thật tự nhiên.', 'Biến thể: số ngón tay A để lộ trên đùi, hoặc số lần A gõ nhẹ ngón tay.'] },
   { id: 'who-touched', t: 'Ai đã chạm vào?', s: 'Khi B ra ngoài, một người chạm vào món đồ. B quay lại và chỉ đúng người đó.', p: '2 người dẫn + nhóm',
     how: ['B ra khỏi phòng.', 'Một người trong nhóm chạm vào một món đồ (hoặc vào đầu A).', 'B quay lại, đặt tay lên vai từng người, "cảm nhận năng lượng".', 'B chỉ ra người đã chạm.'],
     secret: ['A <b>bắt chước tư thế</b> của người đã chạm: cùng bắt chéo chân, cùng chống cằm, cùng để tay lên đùi...', 'B chỉ cần nhìn A rồi tìm người có tư thế giống hệt.'],
