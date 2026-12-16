@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameBook ma thuật</title>
-<meta name="claude:search" content="Tuyển tập trò chơi đoán ý kiểu ảo thuật cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Ba con số, Kéo chéo và Cánh hoa quanh nhụy. Mỗi trò có luật chơi, bí mật ẩn cho người dẫn và một bản chơi thử để tự đoán ra mẹo. Giao diện sân khấu rèm nhung đỏ với đồ vật minh họa. Còn gọi là trò chơi tiệc, parlour games, mind-reading tricks.">
+<meta name="claude:search" content="Tuyển tập trò chơi đoán ý kiểu ảo thuật cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Ba con số, Thám tử quy luật, Kéo chéo và Cánh hoa quanh nhụy. Mỗi trò có luật chơi, bí mật ẩn cho người dẫn và một bản chơi thử để tự đoán ra mẹo. Giao diện sân khấu rèm nhung đỏ với đồ vật minh họa. Còn gọi là trò chơi tiệc, parlour games, mind-reading tricks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
@@ -80,6 +80,7 @@ details[open]{padding-bottom:14px}
 .back{display:inline-block;margin-bottom:14px;color:var(--mute);text-decoration:none;padding:8px 0}
 footer{background:var(--deep);color:var(--mute);font-size:14px}
 footer p{margin:0}
+.cardrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cardrow svg{width:28px;height:28px}.cardrow span{font-weight:600;margin-left:6px}.cardrow.big{justify-content:center;margin:14px 0;gap:10px}.cardrow.big svg{width:clamp(48px,16%,72px);height:auto}.ex{display:grid;gap:6px;font-size:15px}
 @media(max-width:820px){.hero .wrap,.game .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -326,6 +327,58 @@ function judgeGame(el, o) {
 }
 const toned = w => /[̣̀́̃̉]/.test(w.normalize('NFD'));
 
+
+/* ---------- Thám tử quy luật ---------- */
+const SH = ['tròn', 'vuông', 'tam giác'], CO = [['đỏ', '#d62828'], ['xanh', '#1d4ed8'], ['vàng', '#f2b705']];
+const shape = ([k, c]) => `<svg viewBox="0 0 40 40" aria-hidden="true">${k === 0 ? `<circle cx="20" cy="20" r="15" fill="${CO[c][1]}"/>` : k === 1 ? `<rect x="6" y="6" width="28" height="28" rx="3" fill="${CO[c][1]}"/>` : `<path d="M20 4 L36 34 H4z" fill="${CO[c][1]}"/>`}</svg>`;
+const cnt = (a, f) => a.filter(f).length;
+const RULES = [
+  ['Có ít nhất một hình tròn.', a => a.some(x => x[0] === 0)],
+  ['Không có hình nào màu vàng.', a => !a.some(x => x[1] === 2)],
+  ['Hình đầu tiên và hình cuối cùng cùng màu.', a => a[0][1] === a[3][1]],
+  ['Số hình tam giác nhiều hơn số hình vuông.', a => cnt(a, x => x[0] === 2) > cnt(a, x => x[0] === 1)],
+  ['Có một hình đỏ đứng ngay trước một hình xanh.', a => a.some((x, i) => i < 3 && x[1] === 0 && a[i + 1][1] === 1)],
+  ['Không có hai hình cạnh nhau cùng loại.', a => a.every((x, i) => i === 0 || x[0] !== a[i - 1][0])],
+  ['Có đúng hai màu.', a => new Set(a.map(x => x[1])).size === 2],
+  ['Hình thứ hai là hình vuông hoặc màu đỏ.', a => a[1][0] === 1 || a[1][1] === 0],
+];
+function detectiveGame(el) {
+  let rule, card, ans, streak = 0, solved = 0;
+  el.innerHTML = `
+    <h3>Thử sức: thẻ này có hợp luật không?</h3>
+    <p class="muted">Mỗi vòng có một luật bí mật mới về dãy 4 hình. Xem ví dụ, rồi đoán từng thẻ. Đúng 8 lần liên tiếp là bạn đã phá được luật.</p>
+    <div class="ex" id="dt-ex"></div>
+    <div class="cardrow big" id="dt-c"></div>
+    <div class="row"><button class="btn" id="dt-y">Hợp luật</button><button class="btn ghost" id="dt-n">Không hợp</button></div>
+    <p class="fb" id="dt-fb"></p>
+    <div class="stats"><span>Chuỗi đúng <b id="dt-st">0</b>/8</span><span>Luật đã phá <b id="dt-sv">0</b></span></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="dt-give">Chịu, cho xem luật</button></div>
+    <ul class="log" id="dt-log"></ul>`;
+  const fb = el.querySelector('#dt-fb'), log = el.querySelector('#dt-log');
+  const gen = () => Array.from({ length: 4 }, () => [rnd(3), rnd(3)]);
+  const want = w => { for (let i = 0; i < 400; i++) { const a = gen(); if (rule[1](a) === w) return a; } return gen(); };
+  const row = (a, ok) => `<div class="cardrow">${a.map(shape).join('')}<span>${ok ? 'Có' : 'Không'}</span></div>`;
+  const next = () => { ans = Math.random() < .5; card = want(ans); el.querySelector('#dt-c').innerHTML = card.map(shape).join(''); };
+  const newRule = () => {
+    let r; do r = RULES[rnd(RULES.length)]; while (r === rule); rule = r; streak = 0;
+    el.querySelector('#dt-ex').innerHTML = '<b>Ví dụ:</b>' + row(want(true), 1) + row(want(false), 0);
+    el.querySelector('#dt-st').textContent = 0; log.innerHTML = ''; next();
+  };
+  const pick = g => {
+    const right = g === ans;
+    streak = right ? streak + 1 : 0;
+    log.insertAdjacentHTML('afterbegin', `<li>${row(card, ans)}</li>`);
+    if (streak >= 8) { solved++; fb.className = 'fb ok'; fb.textContent = `Phá được luật! Luật là: ${rule[0]} Sang luật mới.`; el.querySelector('#dt-sv').textContent = solved; newRule(); return; }
+    fb.className = 'fb ' + (right ? 'ok' : 'no');
+    fb.textContent = right ? 'Đúng!' : `Sai, thẻ đó ${ans ? 'hợp luật' : 'không hợp luật'}.`;
+    el.querySelector('#dt-st').textContent = streak; next();
+  };
+  el.querySelector('#dt-y').onclick = () => pick(true);
+  el.querySelector('#dt-n').onclick = () => pick(false);
+  el.querySelector('#dt-give').onclick = () => { fb.className = 'fb no'; fb.textContent = `Luật là: ${rule[0]} Sang luật mới.`; newRule(); };
+  newRule();
+}
+
 /* ---------- Danh sách trò chơi ---------- */
 const GAMES = [
   { id: 'black-magic', t: 'Ma thuật đen', s: 'A hỏi "có phải cái này không?", B luôn đoán đúng món đồ khán giả đã chọn.', p: '2 người dẫn + khán giả', play: 1,
@@ -375,6 +428,20 @@ const GAMES = [
     how: ['B ra ngoài. Khán giả chọn một số từ 1 đến 10 và nói với A.', 'B quay lại. A nói một câu vu vơ để "truyền ý nghĩ", ví dụ: "Tập trung nhé."', 'B nhắm mắt suy nghĩ rồi nói đúng con số.'],
     secret: ['Con số chính là <b>số tiếng trong câu đầu tiên</b> A nói sau khi B quay lại. "Tập trung nhé" có 3 tiếng nên số là 3.', 'Với số 1, A chỉ nói một tiếng như "Đây!" hay "Mời!".'],
     tips: ['A nên chuẩn bị sẵn câu cho từng số để nói thật tự nhiên.', 'Biến thể: số ngón tay A để lộ trên đùi, hoặc số lần A gõ nhẹ ngón tay.'] },
+
+  { id: 'detective', t: 'Thám tử quy luật', s: 'Dãy hình nào hợp luật, dãy nào không? Mỗi vòng một luật bí mật mới.', p: '2 người trở lên', play: 1,
+    how: ['Người dẫn nghĩ một luật về dãy đồ vật (hình, màu, thứ tự) và xếp một dãy hợp luật, một dãy không hợp luật làm mẫu.', 'Người chơi lần lượt xếp một dãy mới và hỏi: "Dãy này có hợp luật không?"', 'Người dẫn chỉ trả lời "Có" hoặc "Không".', 'Ai đoán đúng luật trước thì thắng và làm người dẫn vòng sau.'],
+    secret: ['Không có một luật cố định: người dẫn tự đặt. Luật hay là luật <b>ngắn gọn nhưng không ai nghĩ tới</b>, ví dụ "hình đầu và hình cuối cùng màu".', 'Bản thử sức có 8 luật như: có ít nhất một hình tròn, không có hình màu vàng, có đúng hai màu, không có hai hình cạnh nhau cùng loại...'],
+    tips: ['Ngoài đời có thể dùng thẻ bài, nắp chai, kẹo nhiều màu để xếp dãy.', 'Tránh luật đếm phức tạp: luật phải nói được trong một câu.', 'Gợi ý cho người chơi: thử cả những dãy mà mình đoán là <b>không hợp</b> luật.'],
+    game: detectiveGame },
+  { id: 'moon', t: 'Lên mặt trăng', s: '"Tôi lên mặt trăng và mang theo cái thìa." Có người được đi, có người không. Vì sao?', p: '3 người trở lên',
+    how: ['Người dẫn nói: "Ừm, tôi lên mặt trăng và mang theo một cái thìa."', 'Lần lượt từng người nói: "Tôi lên mặt trăng và mang theo ___".', 'Người dẫn bảo người đó được đi hay không.', 'Ai hiểu luật thì tiếp tục chơi và đừng nói ra.'],
+    secret: ['Món đồ không quan trọng. Người nói được đi khi <b>bắt đầu câu bằng tiếng "Ừm"</b>.', 'Người dẫn luôn nói "Ừm" thật nhẹ, như một tiếng ngập ngừng bình thường, để không ai để ý.'],
+    tips: ['Thỉnh thoảng nói món đồ thật kỳ quặc như "con voi" để mọi người dồn chú ý vào món đồ.', 'Biến thể: được đi khi người nói hắng giọng trước, hoặc khi nói "Được rồi" đầu câu.'] },
+  { id: 'sticks', t: 'Que diêm', s: 'Người dẫn xếp que diêm thành hình rồi hỏi: "Đây là số mấy?". Đáp án chẳng liên quan gì đến que diêm.', p: '2 người trở lên',
+    how: ['Người dẫn xếp vài que diêm (hoặc bút, đũa) thành một hình bất kỳ trên bàn.', 'Người dẫn hỏi: "Đây là số mấy?" rồi tự công bố đáp án.', 'Làm vài lần với nhiều hình khác nhau, sau đó để mọi người thử đoán.'],
+    secret: ['Đáp án là <b>số ngón tay người dẫn đang để duỗi trên bàn</b> sau khi xếp xong, không phải số que hay hình dạng.', 'Bàn tay đặt hờ cạnh que diêm trông rất tự nhiên nên gần như không ai để ý.'],
+    tips: ['Xếp hình thật cầu kỳ, có lúc 3 que là "số 8" để mọi người đi tìm quy luật hình học.', 'Nếu có người phụ biết luật, họ có thể "đoán đúng" nhiều lần để cả nhóm càng rối.'] },
   { id: 'who-touched', t: 'Ai đã chạm vào?', s: 'Khi B ra ngoài, một người chạm vào món đồ. B quay lại và chỉ đúng người đó.', p: '2 người dẫn + nhóm',
     how: ['B ra khỏi phòng.', 'Một người trong nhóm chạm vào một món đồ (hoặc vào đầu A).', 'B quay lại, đặt tay lên vai từng người, "cảm nhận năng lượng".', 'B chỉ ra người đã chạm.'],
     secret: ['A <b>bắt chước tư thế</b> của người đã chạm: cùng bắt chéo chân, cùng chống cằm, cùng để tay lên đùi...', 'B chỉ cần nhìn A rồi tìm người có tư thế giống hệt.'],
