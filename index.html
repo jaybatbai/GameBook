@@ -37,7 +37,7 @@ nav a:hover{color:var(--ink)}
 .rules li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
 .toc{background:var(--deep)}
 .toc h3{color:var(--acc);font-size:22px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 40px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 40px}
 .toc ul{list-style:none;padding:0;margin:0 0 1em}
 .toc li a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff1a;color:var(--ink);text-decoration:none}
 .toc li a:hover{color:var(--acc)}
@@ -322,7 +322,9 @@ const GAMES = [
 
 const $ = s => document.querySelector(s);
 $('#stage').innerHTML = STAGE;
-$('#toc').innerHTML = GROUPS.map((gr, n) => `<div><h3>${gr.t}</h3><p style="color:var(--mute);font-size:15px">${gr.d}</p><ul>${GAMES.filter(x => x.g === n).map(x => `<li><a href="#${x.id}">${x.t}<span>${x.p}</span></a></li>`).join('')}</ul></div>`).join('');
+const minP = x => x.id === 'who-touched' ? 4 : x.g === 0 ? 3 : +x.p.match(/\d+/)[0];
+const SIZES = [[2, 'Từ 2 người', 'Chơi được ngay cả khi chỉ có bạn và một người nữa.'], [3, 'Từ 3 người', 'Nhóm nhỏ. Các trò ảo thuật cần thêm một người phụ biết luật.'], [4, 'Từ 4 người', 'Cần cả một nhóm để trả lời cùng nhau.'], [5, 'Từ 5 người trở lên', 'Hợp với nhóm đông, càng nhiều người càng vui.']];
+$('#toc').innerHTML = SIZES.map(([n, t, d]) => `<div><h3>${t}</h3><p style="color:var(--mute);font-size:15px">${d}</p><ul>${GAMES.filter(x => minP(x) === n).map(x => `<li><a href="#${x.id}">${x.t}<span>${x.g === 0 ? 'Ảo thuật' : 'Đoán luật'}</span></a></li>`).join('')}</ul></div>`).join('');
 $('#quick').innerHTML = GAMES.map(x => `<tr><td><a href="#${x.id}">${x.t}</a></td><td>${x.q}</td></tr>`).join('');
 const list = a => a.map(x => `<li>${x}</li>`).join('');
 $('#chapters').innerHTML = GAMES.map(x => `
