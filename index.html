@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sổ tay quản trò</title>
-<meta name="claude:search" content="Sổ luật dành cho quản trò gồm 21 trò chơi đoán luật và ảo thuật thông đồng cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Giấc mơ, Bác sĩ tâm lý. Mỗi trò có đồ chuẩn bị, cách chơi, luật bí mật, kịch bản mẫu, mẹo và biến thể, kèm bảng tra nhanh. Trang tối màu đỏ sẫm, dễ đọc ban đêm. Còn gọi là rulebook, trò chơi tiệc, parlour games.">
+<meta name="claude:search" content="Sổ luật dành cho quản trò gồm 27 trò chơi đoán luật và ảo thuật thông đồng cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Giấc mơ, Bác sĩ tâm lý, Ai nói 21, Con số 1089. Mỗi trò có đồ chuẩn bị, cách chơi, luật bí mật, kịch bản mẫu, mẹo và biến thể, kèm bảng tra nhanh. Trang tối màu đỏ sẫm, dễ đọc ban đêm. Còn gọi là rulebook, trò chơi tiệc, parlour games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@ nav a:hover{color:var(--ink)}
 .rules li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
 .toc{background:var(--deep)}
 .toc h3{color:var(--acc);font-size:22px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 40px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 40px}
 .toc ul{list-style:none;padding:0;margin:0 0 1em}
 .toc li a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff1a;color:var(--ink);text-decoration:none}
 .toc li a:hover{color:var(--acc)}
@@ -54,6 +54,7 @@ li{margin-bottom:.45em;max-width:66ch}
 .secret h3{color:#fff;margin-top:0}
 .secret b{background:var(--acc);color:#2a0a0f;padding:0 4px;border-radius:4px}
 .secret ul{margin:0}
+.words{background:#ffffff0d;border-radius:14px;padding:4px 18px 10px;margin-bottom:18px}.words h3{margin-top:.7em}.words h4{margin:12px 0 6px;font-size:15px;color:var(--acc)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}.chips span{background:#ffffff14;border-radius:8px;padding:3px 10px;font-size:15px}
 .script{border-left:4px solid var(--soft);padding:4px 0 4px 16px;margin:0 0 1em}
 .script p{margin:0 0 .35em}
 .script b{color:var(--soft)}
@@ -147,6 +148,7 @@ ${[0, 1, 2, 3].map(i => `<path d="M${610 - i * 34} 0 q-20 180 4 430 h-40 q20-250
 const GROUPS = [
   { t: 'Ảo thuật hai người', d: 'Quản trò và một người phụ thông đồng với nhau. Cả nhóm đi tìm mẹo.' },
   { t: 'Đoán luật cả nhóm', d: 'Quản trò giữ một luật bí mật. Cả nhóm thử và đoán đến khi tìm ra.' },
+  { t: 'Ảo thuật một mình', d: 'Quản trò tự làm ảo thuật, không cần người phụ.' },
 ];
 
 const GAMES = [
@@ -206,6 +208,22 @@ const GAMES = [
     script: [['A', 'Có phải cái quạt không?'], ['B', 'Không.'], ['A', 'Còn cái ghế này thì sao?'], ['B', 'Không. (món tiếp theo là đúng)'], ['A', 'Cái chậu cây?'], ['B', 'Phải!']],
     tips: ['Chơi sau Ma thuật đen: ai đã biết mẹo màu đen sẽ đi tìm màu và bị lạc hướng.'],
     vars: ['Dùng chữ khác làm tín hiệu: "thế", "vậy".', 'Món đúng là món được hỏi bằng câu ngắn nhất.'] },
+  { g: 0, id: 'spoon-photo', t: 'Ảnh trong thìa', s: 'A "chụp ảnh" một người bằng chiếc thìa. B nhìn vào thìa và nói ra người được chụp.', p: '2 người dẫn + nhóm', time: '10 phút', lv: 'Khó đoán',
+    q: 'Số lần A lau thìa là thứ tự người được chụp, đếm từ A theo chiều kim đồng hồ.',
+    prep: ['Một chiếc thìa (muỗng) inox sáng bóng.', 'Mọi người ngồi thành vòng tròn.', 'Một người phụ đã biết luật.'],
+    how: ['B ra ngoài. Khán giả chọn một người để "chụp ảnh".', 'A giơ thìa lên trước mặt người đó như đang chụp ảnh: "Cười lên nào!"', 'B quay lại. A lau thìa "cho sạch ống kính" rồi đưa cho B.', 'B nhìn chăm chú vào thìa như xem ảnh, rồi nói ra người được chụp.'],
+    secret: ['Khi lau thìa, A <b>lau đúng số lần bằng thứ tự người được chụp</b>, đếm từ người ngồi ngay bên trái A theo chiều kim đồng hồ. Lau 3 lần nghĩa là người thứ ba.', 'B đếm số lần lau rồi đếm người quanh vòng tròn.', 'Ảnh trong thìa chỉ là màn diễn.'],
+    script: [['(khán giả chọn Minh, người thứ 4 tính từ A)', ''], ['A', '(lau thìa bằng vạt áo 4 lần) Ảnh đẹp lắm, bạn xem đi.'], ['B', '(soi thìa, nheo mắt) Hơi mờ... nhưng đây là Minh!']],
+    tips: ['Lau thành từng nhát rõ ràng nhưng tự nhiên, như lau thật.', 'Thống nhất trước chiều đếm và người bắt đầu đếm.', 'Nhóm đông hơn 10 người thì chia làm 2 lần lau: lần đầu cho hàng chục.'],
+    vars: ['Chụp một đồ vật thay vì một người, đồ vật xếp thành hàng.'] },
+  { g: 0, id: 'card-magic', t: 'Ma thuật lá bài', s: 'Khán giả chọn một lá trong 9 lá bài. A chỉ từng lá, B nói đúng lá được chọn.', p: '2 người dẫn + khán giả', time: '10 phút', lv: 'Khó đoán',
+    q: 'Lá đầu tiên A chỉ có số N thì lá đúng là lá thứ N được chỉ.',
+    prep: ['9 lá bài từ Át (1) đến 9, chất nào cũng được, bày ngửa trên bàn.', 'Một người phụ đã biết luật.'],
+    how: ['B ra ngoài. Khán giả chọn một lá và nói với A.', 'B quay lại. A chỉ lần lượt từng lá: "Lá này à?"', 'B nói "Không" cho đến đúng lá thì nói "Phải!".'],
+    secret: ['Nhìn <b>số trên lá đầu tiên</b> A chỉ. Nếu đó là số N thì <b>lá thứ N</b> được chỉ (tính cả lá đầu) là lá đúng.', 'Lá đầu là 4 thì lá đúng là lá thứ tư A chỉ. Lá đầu là Át thì chính lá đầu là lá đúng.', 'A chọn lá đầu có số phù hợp, rồi chỉ vài lá khác cho đủ trước khi chỉ lá đúng.'],
+    script: [['(khán giả chọn 7 Rô)', ''], ['A', '(chỉ lá 3 Bích) Lá này à?'], ['B', 'Không. (biết lá thứ ba là lá đúng)'], ['A', '(chỉ 9 Cơ) Lá này?'], ['B', 'Không.'], ['A', '(chỉ 7 Rô) Còn lá này?'], ['B', 'Phải!']],
+    tips: ['Đổi số của lá đầu mỗi lượt để khán giả không thấy lá đúng luôn ở cùng vị trí.', 'Thỉnh thoảng dùng Át để lá đầu tiên chính là lá đúng, khán giả sẽ rất bất ngờ.'],
+    vars: ['Không có bài: dùng 9 tờ giấy ghi số từ 1 đến 9.'] },
   { g: 1, id: 'picnic', t: 'Đi dã ngoại', s: 'Ai cũng muốn mang đồ đi dã ngoại, nhưng chỉ vài món được chấp nhận.', p: '3 người trở lên', time: '10 đến 30 phút', lv: 'Dễ đoán',
     q: 'Món đồ bắt đầu bằng cùng chữ cái với tên người nói.',
     prep: ['Không cần gì.'],
@@ -220,8 +238,11 @@ const GAMES = [
     how: ['Quản trò nói vài câu: "Tôi thích ___ nhưng không thích ___".', 'Mọi người lần lượt hỏi: "Bạn có thích ___ không?"', 'Quản trò trả lời "Có" hoặc "Không".', 'Ai nghĩ mình đã hiểu thì tự nói một câu "Tôi thích... nhưng không thích..." để kiểm tra.'],
     secret: ['Chỉ thích những thứ mà tên <b>không có dấu thanh nào</b> (toàn thanh ngang): cam, trăng, cơm, xe đua, con heo.', 'Có dấu sắc, huyền, hỏi, ngã, nặng là không thích: táo, mặt trời, phở, con mèo, con lợn.', 'Dấu mũ, dấu móc, dấu trăng (â, ơ, ă) và chữ đ không tính là dấu thanh.'],
     script: [['Quản trò', 'Tôi thích cam nhưng không thích táo.'], ['Quản trò', 'Tôi thích con heo nhưng không thích con lợn.'], ['Hà', 'Bạn có thích kem không?'], ['Quản trò', 'Có!'], ['Hà', 'Còn kẹo?'], ['Quản trò', 'Không.']],
-    tips: ['Đưa cặp gần nghĩa để đánh lạc hướng: heo và lợn, trăng và sao.', 'Mọi người thường đoán theo màu, đồ ăn hay số chữ. Cứ để họ đoán nhầm một lúc.'],
-    vars: ['Chỉ thích từ có đúng <b>một tiếng</b>.', 'Chỉ thích từ có chữ "a".'] },
+    tips: ['Đưa cặp gần nghĩa để đánh lạc hướng: heo và lợn, trăng và mặt trời.', 'Mọi người thường đoán theo màu, đồ ăn hay số chữ. Cứ để họ đoán nhầm một lúc.'],
+    vars: ['Chỉ thích từ có đúng <b>một tiếng</b>.', 'Chỉ thích từ có chữ "a".'],
+    words: [['Thích (không dấu thanh)', ['cam', 'trăng', 'cơm', 'kem', 'mưa', 'hoa', 'xe đua', 'con heo', 'con voi', 'khăn', 'tranh', 'sương', 'cây', 'bơ', 'xe ca', 'mây', 'ong', 'sao']],
+      ['Không thích (có dấu thanh)', ['táo', 'mặt trời', 'phở', 'con mèo', 'con lợn', 'kẹo', 'nắng', 'bánh', 'con chó', 'sữa', 'ghế', 'cà phê', 'gió', 'hè', 'bướm']],
+      ['Cặp hay để mở màn', ['heo / lợn', 'trăng / mặt trời', 'kem / kẹo', 'mưa / nắng', 'con voi / con chó', 'cơm / phở']]] },
   { g: 1, id: 'gate', t: 'Cổng làng bí ẩn', s: 'Mang được nón qua cổng nhưng không mang được mũ. Ông gác cổng nghĩ gì vậy?', p: '3 người trở lên', time: '10 đến 30 phút', lv: 'Tùy luật',
     q: 'Một luật về chữ viết của tên món đồ, quản trò tự chọn.',
     prep: ['Chọn trước một luật trong danh sách bên dưới.'],
@@ -229,7 +250,12 @@ const GAMES = [
     secret: ['Luật nằm ở <b>chữ viết của tên</b>, không phải ở món đồ. Chọn một trong các luật:', 'Đúng hai tiếng: bánh mì, xe đạp qua được; kem, nồi cơm điện thì không.', 'Có chữ "o" (kể cả ô, ơ): nón, ô tô qua được; kem, bánh mì thì không.', 'Chữ đầu và chữ cuối giống nhau: tết, nón qua được; kem, ghế thì không.', 'Không có chữ "a": ghế, kem qua được; bàn, xe đạp thì không.', 'Tiếng cuối mang dấu sắc: quả mít, ghế qua được; bàn, xe đạp thì không.'],
     script: [['Quản trò', 'Nón qua được, mũ thì không. (luật: có chữ "o")'], ['Tuấn', 'Tôi mang ô tô được không?'], ['Quản trò', 'Được.'], ['Tuấn', 'Thế xe máy?'], ['Quản trò', 'Không.']],
     tips: ['Ví dụ cùng loại đánh lạc hướng rất tốt: nón và mũ.', 'Khi có người gần đoán ra, bảo họ thử một món "chắc chắn sai" để kiểm tra.'],
-    vars: ['Tự đặt luật mới, miễn nói được trong một câu.'] },
+    vars: ['Tự đặt luật mới, miễn nói được trong một câu.'],
+    words: [['Luật đúng hai tiếng', ['Được: bánh mì, xe đạp, ô tô, bàn chải, quả bóng, máy ảnh', 'Không: kem, nón, ghế, tivi, nồi cơm điện, xe cứu thương']],
+      ['Luật có chữ "o"', ['Được: nón, ô tô, gối, chổi, hoa, bóng, cốc, dao', 'Không: kem, bánh mì, ghế, xe đạp, sách, quạt, tivi, mũ']],
+      ['Luật chữ đầu và chữ cuối giống nhau', ['Được: tết, nón, gương, mâm, tất, cốc', 'Không: kem, ghế, bánh, xe đạp, dao, chổi']],
+      ['Luật không có chữ "a"', ['Được: ghế, kem, nón, gối, chổi, tivi, cốc, xe buýt', 'Không: bàn, xe đạp, quạt, dao, bánh mì, đàn, hoa, áo']],
+      ['Luật tiếng cuối mang dấu sắc', ['Được: ghế, cốc, tất, quả mít, xe buýt, bút, nón', 'Không: bàn, xe đạp, chổi, gương, kem, ô tô, đĩa']]] },
   { g: 1, id: 'moon', t: 'Lên mặt trăng', s: '"Tôi lên mặt trăng và mang theo cái thìa." Có người được đi, có người không.', p: '3 người trở lên', time: '10 đến 20 phút', lv: 'Khó đoán',
     q: 'Ai mở đầu câu bằng tiếng "Ừm" thì được đi.',
     prep: ['Không cần gì.'],
@@ -318,13 +344,48 @@ const GAMES = [
     script: [['Quản trò', 'Thảo, bạn được vào. Đức, chưa được. Vân, được vào. (luật: đang đi tất)']],
     tips: ['Luật dựa vào tư thế (bắt chéo chân, khoanh tay) khiến người chơi có thể "được vào" nếu đổi tư thế, rất vui.'],
     vars: ['Chia hai đội, mỗi đội tự đặt luật cho đội kia đoán.'] },
+  { g: 1, id: 'reduplicative', t: 'Người thích từ láy', s: 'Tôi thích lấp lánh nhưng không thích sáng chói. Tôi thích xinh xắn nhưng không thích xinh đẹp.', p: '3 người trở lên', time: '10 đến 30 phút', lv: 'Khó đoán',
+    q: 'Chỉ thích từ láy, không thích từ ghép.',
+    prep: ['Học trước danh sách từ bên dưới.'],
+    how: ['Quản trò nói vài câu: "Tôi thích ___ nhưng không thích ___".', 'Mọi người lần lượt hỏi: "Bạn có thích ___ không?"', 'Quản trò trả lời "Có" hoặc "Không".', 'Ai nghĩ mình đã hiểu thì tự đặt một câu "Tôi thích... nhưng không thích..." để kiểm tra.'],
+    secret: ['Người này chỉ thích <b>từ láy</b>: hai tiếng lặp lại âm đầu, vần hoặc cả tiếng (lấp lánh, xinh xắn, đo đỏ).', 'Không thích <b>từ ghép</b>, kể cả khi nghĩa giống hệt (sáng chói, xinh đẹp, đỏ tươi).', 'Mỗi cặp mở màn nên có nghĩa gần nhau để người chơi đi tìm luật ở nghĩa của từ.'],
+    script: [['Quản trò', 'Tôi thích lấp lánh nhưng không thích sáng chói.'], ['Quản trò', 'Tôi thích mênh mông nhưng không thích rộng lớn.'], ['Thư', 'Bạn có thích vui mừng không?'], ['Quản trò', 'Không. Nhưng tôi thích vui vẻ.']],
+    tips: ['Chỉ dùng từ trong danh sách. Tránh từ gây tranh cãi như "tươi tốt", "mặt mũi", "đi đứng", "bàn bạc": trông như từ láy nhưng là từ ghép.', 'Người chơi trả lời bằng tính từ là dễ nhất, nên gợi ý họ "tả một thứ gì đó".'],
+    vars: ['Ngược lại: chỉ thích từ ghép.', 'Chỉ thích từ láy có tiếng đầu giống hệt tiếng sau (xanh xanh, nho nhỏ).'],
+    words: [['Thích (từ láy)', ['lấp lánh', 'long lanh', 'lung linh', 'xinh xắn', 'mênh mông', 'rì rào', 'ríu rít', 'lom khom', 'thơm tho', 'vui vẻ', 'sạch sẽ', 'trắng trẻo', 'đo đỏ', 'nho nhỏ', 'ồn ào', 'bập bênh', 'lăn tăn', 'lẻ loi']],
+      ['Không thích (từ ghép)', ['sáng chói', 'xinh đẹp', 'rộng lớn', 'thơm ngon', 'vui mừng', 'sạch đẹp', 'trắng tinh', 'đỏ tươi', 'nhỏ bé', 'cao lớn', 'quần áo', 'mặt trời', 'ánh sáng', 'bàn ghế']],
+      ['Cặp hay để mở màn', ['lấp lánh / sáng chói', 'xinh xắn / xinh đẹp', 'mênh mông / rộng lớn', 'vui vẻ / vui mừng', 'thơm tho / thơm ngon', 'đo đỏ / đỏ tươi', 'nho nhỏ / nhỏ bé', 'sạch sẽ / sạch đẹp']]] },
+  { g: 1, id: 'say-21', t: 'Ai nói 21', s: 'Thay nhau đếm từ 1, mỗi lượt 1 đến 3 số. Ai phải nói "21" thì thua. Sao quản trò lúc nào cũng thắng?', p: '2 người trở lên', time: '10 đến 20 phút', lv: 'Vừa',
+    q: 'Luôn để đối thủ đi trước và tự mình nói 4, 8, 12, 16, 20.',
+    prep: ['Không cần gì.'],
+    how: ['Quản trò mời một người đấu với mình. Hai người thay nhau đếm tiếp từ 1.', 'Mỗi lượt được nói 1, 2 hoặc 3 số liên tiếp: "1, 2" rồi người kia "3, 4, 5"...', 'Ai buộc phải nói số 21 thì thua.', 'Quản trò thắng hết người này đến người khác. Cả nhóm phải tìm ra bí quyết.'],
+    secret: ['Quản trò luôn cố <b>kết thúc lượt của mình ở 4, 8, 12, 16, 20</b> (các số chia hết cho 4).', 'Đối thủ nói bao nhiêu số thì quản trò nói bù cho đủ 4 số mỗi vòng: đối thủ nói 1 số thì quản trò nói 3, đối thủ nói 3 thì quản trò nói 1.', 'Muốn chắc thắng, quản trò phải <b>mời đối thủ đi trước</b>. Nếu phải đi trước thì cứ đếm bừa, đến khi chiếm được một số chia hết cho 4.'],
+    script: [['Hải', '1, 2, 3.'], ['Quản trò', '4.'], ['Hải', '5, 6.'], ['Quản trò', '7, 8.'], ['...', ''], ['Quản trò', '... 19, 20.'], ['Hải', '21. Lại thua!']],
+    tips: ['Lịch sự mời khách đi trước, trông như nhường nhưng thật ra là mẹo.', 'Đừng lúc nào cũng nói đúng một kiểu, thỉnh thoảng đếm bừa ở đầu ván khi đã chắc giữ được nhịp.'],
+    vars: ['Đếm đến 31, mỗi lượt 1 đến 5 số: các số an toàn là 6, 12, 18, 24, 30.', 'Ai nói được "21" thì <b>thắng</b>: các số an toàn là 1, 5, 9, 13, 17, 21, nên quản trò đi trước và nói "1".'] },
+  { g: 1, id: 'left-right', t: 'Tay trái tay phải', s: '"Tôi đưa cái này bằng tay phải." Lúc đúng, lúc sai, dù ai cũng thấy rõ người đó đưa bằng tay nào.', p: '3 người trở lên', time: '10 đến 20 phút', lv: 'Khó đoán',
+    q: 'Câu đúng khi người nhận cầm lấy bằng đúng tay được nói tên.',
+    prep: ['Một món đồ nhỏ để chuyền: bút, chìa khóa, quả bóng.'],
+    how: ['Mọi người ngồi thành vòng tròn và chuyền món đồ.', 'Mỗi người khi đưa nói: "Tôi đưa cái này bằng tay trái" hoặc "bằng tay phải".', 'Người nhận cầm lấy, rồi quản trò tuyên bố câu đó đúng hay sai.'],
+    secret: ['Tay nói trong câu là <b>tay của người nhận</b>, không phải người đưa. "Tôi đưa bằng tay phải" đúng khi người nhận <b>cầm lấy bằng tay phải</b>.', 'Người đưa dùng tay nào cũng không quan trọng, nên người chơi cứ chăm chú nhìn tay người đưa mà mãi không ra.'],
+    script: [['Ngọc', '(đưa bằng tay trái) Tôi đưa bằng tay trái.'], ['Khánh', '(cầm bằng tay phải)'], ['Quản trò', 'Sai!'], ['Khánh', '(đưa bằng tay phải) Tôi đưa bằng tay trái.'], ['Ngọc', '(cầm bằng tay trái)'], ['Quản trò', 'Đúng!']],
+    tips: ['Người đã hiểu luật có thể "cứu" người khác bằng cách cầm đúng tay, khiến cả nhóm càng rối.', 'Chờ người nhận cầm hẳn rồi mới tuyên bố.'],
+    vars: ['Đúng khi người nhận cầm bằng tay <b>ngược</b> với tay được nói.'] },
+  { g: 2, id: 'number-1089', t: 'Con số 1089', s: 'Khán giả tự chọn số, tự tính. Kết quả lúc nào cũng là con số quản trò đã ghi sẵn từ trước.', p: '2 người trở lên', time: '5 phút', lv: 'Khó đoán',
+    q: 'Phép tính đảo số, trừ, rồi cộng luôn ra 1089.',
+    prep: ['Giấy bút hoặc máy tính điện thoại cho khán giả.', 'Viết sẵn "1089" vào một mảnh giấy, gấp lại, nhờ ai đó giữ hoặc kẹp dưới cốc.'],
+    how: ['Mời khán giả viết một số có 3 chữ số, chữ số đầu và chữ số cuối chênh nhau ít nhất 2. Ví dụ 532.', 'Viết ngược số đó (235). Lấy số lớn trừ số nhỏ: 532 − 235 = 297.', 'Viết ngược kết quả (792) rồi cộng hai số: 297 + 792 = 1089.', 'Mở mảnh giấy đã gấp: 1089!'],
+    secret: ['Với mọi số hợp lệ, kết quả <b>luôn là 1089</b>. Đây là tính chất toán học, không cần người phụ.', 'Nếu phép trừ ra số có 2 chữ số như 99, viết thành 099 rồi đảo thành 990: 099 + 990 = 1089.', 'Chữ số đầu và cuối chênh nhau ít nhất 2 để tránh trường hợp này gây lúng túng.'],
+    script: [['Quản trò', 'Bạn viết một số có ba chữ số, đầu và cuối khác nhau nhiều một chút nhé.'], ['Hiền', '(viết 841) Xong.'], ['Quản trò', 'Đảo ngược, lấy số lớn trừ số nhỏ.'], ['Hiền', '841 trừ 148 là 693.'], ['Quản trò', 'Đảo ngược 693 rồi cộng lại.'], ['Hiền', '693 cộng 396... 1089!'], ['Quản trò', 'Mở tờ giấy dưới cốc ra xem.']],
+    tips: ['Đừng làm hai lần với cùng một người, họ sẽ nhận ra kết quả giống nhau.', 'Kiểm tra phép tính của khán giả, tính sai thì mời họ tính lại "cho chắc".'],
+    vars: ['Không viết số: chuẩn bị một quyển sách, mời khán giả mở trang 108 và đọc từ thứ 9. Quản trò đã đọc trước từ đó.', 'Ghi 1089 lên mặt sau một lá bài, đặt sẵn trên bàn từ đầu buổi.'] },
 ];
 
 const $ = s => document.querySelector(s);
 $('#stage').innerHTML = STAGE;
-const minP = x => x.id === 'who-touched' ? 4 : x.g === 0 ? 3 : +x.p.match(/\d+/)[0];
+const minP = x => x.id === 'who-touched' || x.id === 'spoon-photo' ? 4 : x.g === 0 ? 3 : +x.p.match(/\d+/)[0];
 const SIZES = [[2, 'Từ 2 người', 'Chơi được ngay cả khi chỉ có bạn và một người nữa.'], [3, 'Từ 3 người', 'Nhóm nhỏ. Các trò ảo thuật cần thêm một người phụ biết luật.'], [4, 'Từ 4 người', 'Cần cả một nhóm để trả lời cùng nhau.'], [5, 'Từ 5 người trở lên', 'Hợp với nhóm đông, càng nhiều người càng vui.']];
-$('#toc').innerHTML = SIZES.map(([n, t, d]) => `<div><h3>${t}</h3><p style="color:var(--mute);font-size:15px">${d}</p><ul>${GAMES.filter(x => minP(x) === n).map(x => `<li><a href="#${x.id}">${x.t}<span>${x.g === 0 ? 'Ảo thuật' : 'Đoán luật'}</span></a></li>`).join('')}</ul></div>`).join('');
+$('#toc').innerHTML = SIZES.map(([n, t, d]) => `<div><h3>${t}</h3><p style="color:var(--mute);font-size:15px">${d}</p><ul>${GAMES.filter(x => minP(x) === n).map(x => `<li><a href="#${x.id}">${x.t}<span>${['Ảo thuật', 'Đoán luật', 'Ảo thuật một mình'][x.g]}</span></a></li>`).join('')}</ul></div>`).join('');
 $('#quick').innerHTML = GAMES.map(x => `<tr><td><a href="#${x.id}">${x.t}</a></td><td>${x.q}</td></tr>`).join('');
 const list = a => a.map(x => `<li>${x}</li>`).join('');
 $('#chapters').innerHTML = GAMES.map(x => `
@@ -336,6 +397,7 @@ $('#chapters').innerHTML = GAMES.map(x => `
     <div>
       <h3>Chuẩn bị</h3><ul>${list(x.prep)}</ul>
       <h3>Cách chơi</h3><ol>${list(x.how)}</ol>
+      ${x.words ? `<div class="words"><h3>Danh sách từ cho quản trò</h3>${x.words.map(([h, l]) => `<h4>${h}</h4><p class="chips">${l.map(w => `<span>${w}</span>`).join('')}</p>`).join('')}</div>` : ''}
     </div>
     <div>
       <div class="secret"><h3>Luật bí mật</h3><ul>${list(x.secret)}</ul></div>
