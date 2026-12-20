@@ -1,6 +1,6 @@
 # GameBook
 
-Sổ tay quản trò: 27 trò chơi đoán luật và ảo thuật thông đồng kiểu Ma thuật đen. Mở `index.html` trong trình duyệt, không cần cài đặt gì.
+Sổ tay quản trò: 34 trò chơi tiệc: đoán luật kiểu Ma thuật đen, ảo thuật thông đồng và đấu trí. Mở `index.html` trong trình duyệt, không cần cài đặt gì.
 
 Mỗi trò có: chuẩn bị, cách chơi, luật bí mật, kịch bản mẫu, mẹo và biến thể. Đầu sổ có bảng tra nhanh bí mật.
 

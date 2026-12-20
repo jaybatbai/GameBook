@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sổ tay quản trò</title>
-<meta name="claude:search" content="Sổ luật dành cho quản trò gồm 27 trò chơi đoán luật và ảo thuật thông đồng cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Giấc mơ, Bác sĩ tâm lý, Ai nói 21, Con số 1089. Mỗi trò có đồ chuẩn bị, cách chơi, luật bí mật, kịch bản mẫu, mẹo và biến thể, kèm bảng tra nhanh. Trang tối màu đỏ sẫm, dễ đọc ban đêm. Còn gọi là rulebook, trò chơi tiệc, parlour games.">
+<meta name="claude:search" content="Sổ luật dành cho quản trò gồm 34 trò chơi đoán luật, ảo thuật thông đồng và đấu trí cho nhóm bạn như Ma thuật đen, Ma thuật 9 ô, Đi dã ngoại, Người kén chọn, Giấc mơ, Bác sĩ tâm lý, Ai nói 21, Con số 1089, Đoán số đối phương, Contact, Kẻ lạc từ, Nối từ. Mỗi trò có đồ chuẩn bị, cách chơi, luật bí mật, kịch bản mẫu, mẹo và biến thể, kèm bảng tra nhanh. Trang tối màu đỏ sẫm, dễ đọc ban đêm. Còn gọi là rulebook, trò chơi tiệc, parlour games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
@@ -84,9 +84,9 @@ footer p{margin:0}
 <section class="band hero"><div class="wrap">
   <div>
     <h1>Sổ tay quản trò</h1>
-    <p>Những trò đoán luật và ảo thuật thông đồng cho buổi tụ tập. Sổ này chỉ dành cho người quản trò: luật bí mật được ghi thẳng ra, kèm kịch bản mẫu để bạn dẫn trò trơn tru.</p>
+    <p>Những trò đoán luật, ảo thuật thông đồng và đấu trí cho buổi tụ tập. Sổ này chỉ dành cho người quản trò: luật bí mật được ghi thẳng ra, kèm kịch bản mẫu để bạn dẫn trò trơn tru.</p>
     <ul class="rules">
-      <li>Không bao giờ nói luật ra. Người chơi phải tự tìm ra.</li>
+      <li>Với trò đoán luật và ảo thuật: không bao giờ nói luật ra. Người chơi phải tự tìm ra.</li>
       <li>Ai đoán ra thì tiếp tục chơi theo luật mà không tiết lộ, để làm nhiễu người khác.</li>
       <li>Kiểm tra người tưởng mình đã đoán ra bằng cách cho họ làm một lượt.</li>
       <li>Cả nhóm bí quá thì đưa gợi ý nhỏ, đừng giải thích cả luật.</li>
@@ -99,9 +99,9 @@ footer p{margin:0}
   <div class="cols" id="toc"></div>
 </div></section>
 <section class="band" id="tra-nhanh"><div class="page">
-  <h2>Tra nhanh bí mật</h2>
+  <h2>Tra nhanh</h2>
   <p class="muted">Liếc nhanh giữa ván khi bạn quên luật.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Trò</th><th>Bí mật</th></tr></thead><tbody id="quick"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Trò</th><th>Điều cần nhớ</th></tr></thead><tbody id="quick"></tbody></table></div>
 </div></section>
 <div id="chapters"></div>
 </main>
@@ -149,6 +149,7 @@ const GROUPS = [
   { t: 'Ảo thuật hai người', d: 'Quản trò và một người phụ thông đồng với nhau. Cả nhóm đi tìm mẹo.' },
   { t: 'Đoán luật cả nhóm', d: 'Quản trò giữ một luật bí mật. Cả nhóm thử và đoán đến khi tìm ra.' },
   { t: 'Ảo thuật một mình', d: 'Quản trò tự làm ảo thuật, không cần người phụ.' },
+  { t: 'Đấu trí và đoán từ', d: 'Không có luật bí mật. Ai suy luận giỏi hơn, nhanh hơn thì thắng.' },
 ];
 
 const GAMES = [
@@ -379,13 +380,73 @@ const GAMES = [
     script: [['Quản trò', 'Bạn viết một số có ba chữ số, đầu và cuối khác nhau nhiều một chút nhé.'], ['Hiền', '(viết 841) Xong.'], ['Quản trò', 'Đảo ngược, lấy số lớn trừ số nhỏ.'], ['Hiền', '841 trừ 148 là 693.'], ['Quản trò', 'Đảo ngược 693 rồi cộng lại.'], ['Hiền', '693 cộng 396... 1089!'], ['Quản trò', 'Mở tờ giấy dưới cốc ra xem.']],
     tips: ['Đừng làm hai lần với cùng một người, họ sẽ nhận ra kết quả giống nhau.', 'Kiểm tra phép tính của khán giả, tính sai thì mời họ tính lại "cho chắc".'],
     vars: ['Không viết số: chuẩn bị một quyển sách, mời khán giả mở trang 108 và đọc từ thứ 9. Quản trò đã đọc trước từ đó.', 'Ghi 1089 lên mặt sau một lá bài, đặt sẵn trên bàn từ đầu buổi.'] },
+  { g: 3, id: 'guess-number', t: 'Đoán số đối phương', s: 'Mỗi người giữ một số 4 chữ số. Ai đoán ra số của đối phương trước thì thắng.', p: '2 người', time: '10 đến 20 phút', lv: 'Vừa',
+    q: 'Trả lời bằng "X đúng chỗ, Y sai chỗ". Ai ra 4 đúng chỗ trước thì thắng.',
+    prep: ['Mỗi người một tờ giấy và một cây bút.'],
+    how: ['Mỗi người bí mật viết ra một số có 4 chữ số <b>khác nhau</b>, ví dụ 4271. Gấp giấy lại.', 'Hai người thay nhau đoán số của đối phương, mỗi lượt đoán một số 4 chữ số.', 'Người bị đoán trả lời: bao nhiêu chữ số <b>đúng chỗ</b> và bao nhiêu chữ số <b>sai chỗ</b>.', 'Ai đoán ra đủ "4 đúng chỗ" trước thì thắng.'],
+    secret: ['<b>Đúng chỗ</b>: chữ số có trong số bí mật và nằm đúng vị trí.', '<b>Sai chỗ</b>: chữ số có trong số bí mật nhưng nằm ở vị trí khác.', 'Không nói chữ số nào đúng, chỉ nói số lượng.', 'Nếu hai người chơi lượt bằng nhau, người đi sau được thêm một lượt. Cùng đoán ra thì hòa.'],
+    script: [['(số bí mật của Bình là 4271)', ''], ['An', '1234?'], ['Bình', '1 đúng chỗ, 2 sai chỗ.'], ['An', '5678?'], ['Bình', '1 đúng chỗ, 0 sai chỗ. (chữ 7 đúng chỗ)'], ['An', '4127?'], ['Bình', '1 đúng chỗ, 3 sai chỗ.'], ['An', '4271?'], ['Bình', '4 đúng chỗ. An thắng!']],
+    tips: ['Ghi lại mọi lần đoán và câu trả lời thành bảng để suy luận.', 'Mở đầu bằng 0123, 4567 để biết nhanh các chữ số nào có mặt.', 'Người trả lời nên kiểm tra kỹ, trả lời sai một lần là cả ván hỏng.'],
+    vars: ['Dễ hơn: số 3 chữ số.', 'Khó hơn: 5 chữ số, hoặc cho phép chữ số lặp lại.', 'Đoán từ: thay số bằng một từ 4 chữ cái.'] },
+  { g: 3, id: 'contact', t: 'Contact', s: 'Một người giữ từ bí mật. Những người còn lại phối hợp với nhau để mở dần từng chữ cái.', p: '3 người trở lên', time: '15 đến 30 phút', lv: 'Vừa',
+    q: 'Người đoán gợi ý cho nhau; hô "Contact!", đếm 3 và cùng nói đúng một từ thì người giữ từ phải mở thêm một chữ cái.',
+    prep: ['Không cần gì. Có giấy bút thì người giữ từ ghi từ của mình ra để khỏi quên.'],
+    how: ['Một người làm <b>người giữ từ</b>: nghĩ một từ (bỏ dấu, ví dụ MAYBAY cho "máy bay") và chỉ nói ra <b>chữ cái đầu tiên</b>: "M".', 'Một người đoán nghĩ ra một từ bất kỳ bắt đầu bằng các chữ đã mở (ví dụ "mì") và đưa <b>gợi ý</b>: "Thứ ăn sáng, hình sợi, hay ăn với trứng?"', 'Người giữ từ cố đoán từ đó để <b>chặn</b>: "Không phải mì!" Chặn đúng thì gợi ý đó bị hủy.', 'Nếu người giữ từ chưa chặn được mà một người đoán khác hiểu gợi ý, người đó hô <b>"Contact!"</b>. Hai người đếm "3, 2, 1" rồi cùng nói từ.', 'Hai người nói <b>trùng nhau</b>: người giữ từ phải mở thêm chữ cái tiếp theo ("MA"). Không trùng thì chơi tiếp.', 'Người đoán nào nghĩ ra đúng từ bí mật thì có thể đưa gợi ý cho chính nó. Contact thành công với đúng từ đó là thắng.'],
+    secret: ['Người giữ từ được chặn bất cứ lúc nào <b>trước khi đếm xong</b>, kể cả đang đếm.', 'Từ gợi ý phải bắt đầu bằng <b>tất cả</b> các chữ cái đã mở. Đã mở "MA" thì phải là "mạ", "màu", "máy"...', 'Người giữ từ không được nói ra từ gợi ý nếu không thật sự đoán.', 'Người thắng làm người giữ từ ở ván sau.'],
+    script: [['(người giữ từ Hoa nghĩ MAYBAY)', ''], ['Hoa', 'Chữ đầu là M.'], ['Tùng', 'Món ăn sáng, hình sợi, hay ăn với trứng?'], ['Hoa', 'Mì?'], ['Tùng', 'Đúng là mì. Bị chặn rồi.'], ['Lan', 'Phần trên đầu, có mắt, mũi và miệng?'], ['Tùng', 'Contact! 3, 2, 1...'], ['Tùng và Lan', 'Mặt!'], ['Hoa', 'Trùng rồi. Mở thêm chữ: MA.']],
+    tips: ['Gợi ý càng dựa vào kỷ niệm chung của nhóm càng khó chặn: "Món mà Tuấn ăn hôm sinh nhật".', 'Người giữ từ nên chọn từ có nhiều chữ cái và ít người nghĩ tới ngay.', 'Nhóm đông thì quy định chỉ hai người đầu tiên hô "Contact" được nói.'],
+    vars: ['Chơi theo chủ đề: chỉ con vật, chỉ món ăn.', 'Chơi bằng tiếng Anh nếu cả nhóm quen.'] },
+  { g: 3, id: 'twenty-questions', t: 'Hai mươi câu hỏi', s: 'Một người nghĩ một thứ bất kỳ. Cả nhóm có 20 câu hỏi Có/Không để tìm ra.', p: '2 người trở lên', time: '5 đến 15 phút', lv: 'Dễ',
+    q: 'Tối đa 20 câu hỏi Có/Không. Đoán sai cũng tính là một câu.',
+    prep: ['Không cần gì. Có giấy thì ghi lại số câu đã hỏi.'],
+    how: ['Một người nghĩ một thứ: đồ vật, con vật, món ăn, địa điểm, nhân vật.', 'Những người khác lần lượt hỏi câu chỉ trả lời được bằng Có hoặc Không.', 'Người nghĩ đếm số câu. Trong 20 câu mà đoán ra thì người hỏi thắng, không thì người nghĩ thắng.'],
+    secret: ['Chỉ trả lời "Có", "Không", hoặc "Không chắc" khi câu hỏi mơ hồ.', 'Mỗi lần đoán thẳng ("Có phải con mèo?") cũng tính là một câu.', 'Người đoán ra làm người nghĩ ở ván sau.'],
+    script: [['Quang', 'Nó là vật sống à?'], ['Người nghĩ', 'Không.'], ['Quang', 'Có trong nhà bếp không?'], ['Người nghĩ', 'Có.'], ['Mỹ', 'Dùng điện không?'], ['Người nghĩ', 'Có.'], ['Mỹ', 'Có phải nồi cơm điện?'], ['Người nghĩ', 'Đúng! Hết 4 câu.']],
+    tips: ['Hướng dẫn người mới: hỏi câu chia đôi khả năng ("Có phải vật sống?") trước, câu cụ thể sau.', 'Nói trước loại thứ cần đoán (con vật, đồ vật...) để trẻ em dễ chơi.'],
+    vars: ['Chỉ còn 10 câu cho người chơi giỏi.', 'Chơi đối kháng hai đội, đội nào ít câu hơn thì thắng.'] },
+  { g: 3, id: 'who-am-i', t: 'Tôi là ai?', s: 'Ai cũng có một cái tên dán trên trán mà chỉ người khác nhìn thấy. Hỏi để biết mình là ai.', p: '3 người trở lên', time: '15 đến 30 phút', lv: 'Dễ',
+    q: 'Mỗi người hỏi Có/Không về tên trên trán mình. Đoán ra trước là thắng.',
+    prep: ['Giấy note dán được, bút.', 'Quản trò viết sẵn tên theo danh sách bên dưới, mỗi tờ một tên.'],
+    how: ['Mỗi người nhận một tờ giấy úp và dán lên trán mà không nhìn.', 'Lần lượt từng người hỏi một câu Có/Không về chính mình: "Tôi có phải con vật không?"', 'Cả nhóm trả lời. Được "Có" thì hỏi tiếp, "Không" thì chuyển lượt.', 'Người đầu tiên đoán đúng mình là ai thì thắng. Có thể chơi tiếp tới người cuối.'],
+    secret: ['Không ai được nói thẳng hoặc gợi ý quá lộ.', 'Đoán sai thì mất lượt.', 'Quản trò chọn tên cả nhóm đều biết, tránh tên quá lạ.'],
+    script: [['Vy', 'Tôi có phải con vật không?'], ['Cả nhóm', 'Có.'], ['Vy', 'Tôi có sống dưới nước không?'], ['Cả nhóm', 'Không.'], ['Vy', 'Tôi có bốn chân không?'], ['Cả nhóm', 'Có.'], ['Vy', 'Tôi to hơn cái tủ lạnh?'], ['Cả nhóm', 'Có.'], ['Vy', 'Tôi là con voi!']],
+    tips: ['Chọn tên theo một chủ đề mỗi ván để mọi người hỏi dễ hơn.', 'Không có giấy dán thì kẹp tờ giấy vào vành mũ hoặc cầm úp trước trán.'],
+    vars: ['Chơi bằng điện thoại: hiện chữ thật to trên màn hình rồi đặt trước trán.'],
+    words: [['Con vật', ['con voi', 'con mèo', 'chim cánh cụt', 'cá mập', 'con kiến', 'hươu cao cổ', 'con gà', 'khủng long']], ['Đồ vật', ['tủ lạnh', 'cái ô', 'bàn chải đánh răng', 'điện thoại', 'xe đạp', 'cái gối', 'đồng hồ báo thức', 'cây chổi']], ['Món ăn', ['phở', 'bánh mì', 'trà sữa', 'bánh chưng', 'kem', 'pizza', 'mì tôm', 'trứng ốp la']], ['Nghề nghiệp', ['bác sĩ', 'giáo viên', 'lính cứu hỏa', 'đầu bếp', 'phi công', 'nông dân', 'ca sĩ', 'thợ cắt tóc']]] },
+  { g: 3, id: 'odd-word', t: 'Kẻ lạc từ', s: 'Ai cũng nhận cùng một từ, trừ một người nhận từ gần giống. Tìm ra kẻ lạc trước khi họ phát hiện.', p: '4 người trở lên', time: '15 đến 30 phút', lv: 'Vừa',
+    q: 'Mọi người cùng từ A, một người từ B gần nghĩa. Mô tả, rồi bỏ phiếu tìm kẻ lạc.',
+    prep: ['Giấy nhỏ hoặc nhắn riêng cho từng người.', 'Chọn trước một cặp từ trong danh sách bên dưới.'],
+    how: ['Quản trò bí mật đưa cho mọi người <b>từ A</b>, riêng một người nhận <b>từ B</b>. Không ai biết mình có phải kẻ lạc hay không.', 'Lần lượt mỗi người nói <b>một câu</b> mô tả từ của mình, không được nói thẳng từ đó.', 'Sau 2 vòng mô tả, cả nhóm thảo luận và <b>bỏ phiếu</b> chọn người nghi là kẻ lạc.', 'Người bị nhiều phiếu nhất lật từ của mình ra.'],
+    secret: ['Bắt đúng kẻ lạc: phe đông thắng. Bắt nhầm: kẻ lạc thắng.', 'Kẻ lạc bị bắt vẫn còn một cơ hội: đoán đúng <b>từ A</b> thì kẻ lạc thắng.', 'Quản trò không chơi, chỉ chia từ và giữ trật tự.'],
+    script: [['(mọi người nhận "cà phê", Duy nhận "trà sữa")', ''], ['Thảo', 'Uống vào buổi sáng cho tỉnh.'], ['Duy', 'Có thể uống với đá.'], ['Phúc', 'Có vị đắng.'], ['Duy', '(lo lắng) Ừm... có loại ngọt.'], ['Cả nhóm', 'Bỏ phiếu cho Duy!']],
+    tips: ['Nhắc mọi người mô tả mơ hồ vừa đủ: quá rõ thì kẻ lạc đoán ra từ A, quá mơ hồ thì bị nghi.', 'Nhóm trên 8 người thì cho 2 kẻ lạc.'],
+    vars: ['Thêm một người nhận tờ giấy trắng: không có từ nào, phải giả vờ như có.'],
+    words: [['Cặp từ (từ A / từ B)', ['cà phê / trà sữa', 'con mèo / con chó', 'phở / bún bò', 'Tết / Trung thu', 'xe máy / xe đạp', 'biển / hồ bơi', 'bánh chưng / bánh tét', 'điện thoại / máy tính bảng', 'kem / sữa chua', 'bác sĩ / y tá', 'mưa / tuyết', 'nhẫn / vòng tay']]] },
+  { g: 3, id: 'word-chain', t: 'Nối từ', s: 'Tiếng cuối của từ trước là tiếng đầu của từ sau. Ai bí hoặc hết giờ là thua.', p: '2 người trở lên', time: '5 đến 20 phút', lv: 'Dễ',
+    q: 'Từ hai tiếng, tiếng đầu phải là tiếng cuối của từ trước. 5 giây không nối được là thua.',
+    prep: ['Đồng hồ đếm giờ (điện thoại) nếu muốn chơi nghiêm.'],
+    how: ['Người đầu tiên nói một từ có hai tiếng: "học sinh".', 'Người tiếp theo nói từ có nghĩa, bắt đầu bằng tiếng cuối của từ trước: "sinh nhật".', 'Cứ thế vòng quanh: "nhật ký", "ký tên", "tên lửa"...', 'Ai không nối được trong 5 giây, nói từ vô nghĩa, hoặc lặp lại từ đã nói thì bị loại.'],
+    secret: ['Từ phải có nghĩa và cả nhóm công nhận. Có tranh cãi thì quản trò quyết.', 'Tiếng phải giống hệt, kể cả dấu: "sinh" không nối được bằng "sính".', 'Người còn lại cuối cùng thắng.'],
+    script: [['Minh', 'Học sinh.'], ['Châu', 'Sinh nhật.'], ['Tài', 'Nhật ký.'], ['Minh', 'Ký tên.'], ['Châu', 'Tên lửa.'], ['Tài', 'Lửa trại.'], ['Minh', 'Trại hè.'], ['Châu', 'Hè... hè... (hết 5 giây) Thua!']],
+    tips: ['Đẩy đối thủ vào tiếng khó nối như "hè", "xá", "ạ" là chiến thuật hay.', 'Với trẻ em, bỏ giới hạn thời gian.'],
+    vars: ['Chỉ được dùng từ thuộc một chủ đề: đồ ăn, địa danh.', 'Nối chữ cái cuối thành chữ cái đầu, dùng cho tiếng Anh.'],
+    words: [['Từ mở màn', ['học sinh', 'bánh mì', 'xe đạp', 'mặt trời', 'cà phê', 'bóng đá', 'nhà cửa', 'hoa hồng']]] },
+  { g: 3, id: 'forbidden-words', t: 'Từ cấm', s: 'Mô tả một từ cho đồng đội đoán trong 1 phút, nhưng không được nói những từ dễ nhất.', p: '4 người trở lên', time: '20 đến 40 phút', lv: 'Vừa',
+    q: 'Mô tả từ chính trong 1 phút, không được nói từ chính và các từ cấm.',
+    prep: ['Thẻ từ: viết từ chính và 4 từ cấm lên giấy, theo danh sách bên dưới.', 'Đồng hồ đếm 1 phút.'],
+    how: ['Chia hai đội. Mỗi lượt, một người của đội bốc thẻ và mô tả cho đồng đội đoán.', 'Không được nói từ chính, các từ cấm, hay một phần của chúng, không ra hiệu bằng tay.', 'Đội đoán đúng được 1 điểm, rồi bốc thẻ tiếp cho đến hết 1 phút.', 'Người của đội kia cầm thẻ theo dõi, ai nói phạm từ cấm thì đội đó bị trừ 1 điểm.'],
+    secret: ['Được bỏ qua thẻ khó, nhưng mỗi lần bỏ qua bị trừ 1 điểm.', 'Các đội thay phiên nhau. Hết số vòng đã định, đội nhiều điểm hơn thắng.'],
+    script: [['(thẻ: CÀ PHÊ, cấm: đen, sữa, uống, đắng)', ''], ['Ngân', 'Thứ người ta mua ở quán mỗi sáng cho tỉnh ngủ, có loại phin...'], ['Đồng đội', 'Cà phê!'], ['Ngân', 'Đúng! Thẻ tiếp.']],
+    tips: ['Tự làm thêm thẻ bằng chuyện riêng của nhóm, rất vui.', 'Nhóm lẻ người thì một người làm trọng tài cầm giờ.'],
+    vars: ['Chỉ được nói một từ mỗi lần gợi ý.', 'Chỉ được diễn tả bằng hành động, không nói.'],
+    words: [['Thẻ từ (từ chính: từ cấm)', ['Cà phê: đen, sữa, uống, đắng', 'Tết: năm mới, bánh chưng, lì xì, pháo', 'Điện thoại: gọi, màn hình, nhắn tin, sạc', 'Phở: bò, bánh, nước dùng, Hà Nội', 'Mưa: ô, nước, ướt, trời', 'Bác sĩ: bệnh viện, khám, thuốc, ốm', 'Xe máy: chạy, xăng, mũ bảo hiểm, bánh', 'Trường học: học sinh, thầy cô, lớp, bài']]] },
 ];
 
 const $ = s => document.querySelector(s);
 $('#stage').innerHTML = STAGE;
 const minP = x => x.id === 'who-touched' || x.id === 'spoon-photo' ? 4 : x.g === 0 ? 3 : +x.p.match(/\d+/)[0];
 const SIZES = [[2, 'Từ 2 người', 'Chơi được ngay cả khi chỉ có bạn và một người nữa.'], [3, 'Từ 3 người', 'Nhóm nhỏ. Các trò ảo thuật cần thêm một người phụ biết luật.'], [4, 'Từ 4 người', 'Cần cả một nhóm để trả lời cùng nhau.'], [5, 'Từ 5 người trở lên', 'Hợp với nhóm đông, càng nhiều người càng vui.']];
-$('#toc').innerHTML = SIZES.map(([n, t, d]) => `<div><h3>${t}</h3><p style="color:var(--mute);font-size:15px">${d}</p><ul>${GAMES.filter(x => minP(x) === n).map(x => `<li><a href="#${x.id}">${x.t}<span>${['Ảo thuật', 'Đoán luật', 'Ảo thuật một mình'][x.g]}</span></a></li>`).join('')}</ul></div>`).join('');
+$('#toc').innerHTML = SIZES.map(([n, t, d]) => `<div><h3>${t}</h3><p style="color:var(--mute);font-size:15px">${d}</p><ul>${GAMES.filter(x => minP(x) === n).map(x => `<li><a href="#${x.id}">${x.t}<span>${['Ảo thuật', 'Đoán luật', 'Ảo thuật một mình', 'Đấu trí'][x.g]}</span></a></li>`).join('')}</ul></div>`).join('');
 $('#quick').innerHTML = GAMES.map(x => `<tr><td><a href="#${x.id}">${x.t}</a></td><td>${x.q}</td></tr>`).join('');
 const list = a => a.map(x => `<li>${x}</li>`).join('');
 $('#chapters').innerHTML = GAMES.map(x => `
@@ -400,7 +461,7 @@ $('#chapters').innerHTML = GAMES.map(x => `
       ${x.words ? `<div class="words"><h3>Danh sách từ cho quản trò</h3>${x.words.map(([h, l]) => `<h4>${h}</h4><p class="chips">${l.map(w => `<span>${w}</span>`).join('')}</p>`).join('')}</div>` : ''}
     </div>
     <div>
-      <div class="secret"><h3>Luật bí mật</h3><ul>${list(x.secret)}</ul></div>
+      <div class="secret"><h3>${x.g === 3 ? 'Luật chi tiết' : 'Luật bí mật'}</h3><ul>${list(x.secret)}</ul></div>
       <h3>Kịch bản mẫu</h3>
       <div class="script">${x.script.map(([w, l]) => `<p><b>${w}</b>${l ? ': ' + l : ''}</p>`).join('')}</div>
       <h3>Mẹo cho quản trò</h3><ul>${list(x.tips)}</ul>
